@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUNcube-1 Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Azeret+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3f2ee; --plate:#e9e7e1; --hair:#cfcdc6; --ink:#0b0b0b; --mute:#57544d;
+  --sunk:#1f1f1f; --line:#262626; --on-dark:#f2f2f2;
+  --peach:#ffc078; --rose:#ffa8a8; --lilac:#d0bfff; --sky:#74c0fc; --mint:#63e6be; --red:#ff8787;
+  --te-bg:#e6e6e3; --te-body:#cfcfca; --orange:#ff4d00;
+  --mono:'Azeret Mono',ui-monospace,monospace; --sans:Geist,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{padding:0 16px}
+@media(min-width:900px){.wrap{padding:0 48px}}
+
+.mast{padding:40px 0 28px;border-bottom:1px solid var(--hair)}
+.mast h1{font-size:clamp(28px,5vw,48px);letter-spacing:-.02em;font-weight:600}
+.mast p{color:var(--mute);max-width:70ch;margin-top:10px}
+.dirlabel{display:flex;gap:12px;align-items:baseline;padding:44px 0 14px;flex-wrap:wrap}
+.dirlabel b{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:4px 8px}
+.dirlabel span{font-size:20px;font-weight:600}
+.dirlabel em{font-style:normal;color:var(--mute);font-size:14px;flex-basis:100%;max-width:90ch}
+.tag{display:inline-block;font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 5px;border:1px solid currentColor;border-radius:3px;color:var(--mute);vertical-align:2px}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* A: spacecraft */
+.dA{background:var(--te-bg);border-radius:20px;padding:16px;display:grid;gap:20px}
+@media(min-width:1000px){.dA{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);padding:36px}}
+.dA svg{width:100%;height:auto;display:block}
+.dA svg.spark{height:28px}
+.dA .faces{display:none;grid-template-columns:1fr 1fr;gap:4px 12px;font:500 12px var(--mono);margin-top:8px}
+.dA .faces b{font-weight:600}
+@media(max-width:600px){.dA .cl{display:none}.dA .faces{display:grid}}
+.dA .face{cursor:pointer;transition:fill .35s}
+.dA .face:hover{stroke:var(--orange);stroke-width:3}
+.dA .callout{font:500 12px var(--mono);fill:var(--ink)}
+.dA .callout .v{font:600 15px var(--mono)}
+.dA .scrub{background:var(--te-body);border-radius:14px;padding:14px 16px;margin-top:14px}
+.dA .scrub .row{display:flex;justify-content:space-between;gap:12px;font:500 12px var(--mono);color:var(--mute);flex-wrap:wrap}
+.dA .scrub input{width:100%;accent-color:var(--orange);margin:10px 0 4px}
+.dA .ticks{display:flex;gap:2px}
+.dA .ticks i{flex:1;height:6px;border-radius:2px;background:#bdbdb7}
+.dA .ticks i.HR{background:var(--orange)} .dA .ticks i.FM{background:#7d7d78}
+.dA .ticks i.on{outline:2px solid var(--ink)}
+.dA .subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-content:start}
+.dA .sub{background:#f3f3f0;border-radius:14px;padding:14px;cursor:pointer;border:2px solid transparent}
+.dA .sub.sel{border-color:var(--orange)}
+.dA .sub h3{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.dA .kv{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 12px var(--mono);padding:2px 0;min-height:22px}
+.dA .kv .tag{vertical-align:middle}
+.dA .kv span:first-child{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dA .kv span:last-child{white-space:nowrap}
+.dA .drawer{grid-column:1/-1;background:#151615;color:#e9e9e4;border-radius:14px;padding:16px;font:12px var(--mono);overflow:hidden}
+.dA .drawer h4{font:600 14px var(--sans);margin-bottom:6px}
+.dA .drawer a{color:var(--peach)}
+.dA .drow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 10px;align-items:center;margin-bottom:8px}
+.dA .drow .src{grid-column:2;color:#9a9a94}
+@media(max-width:600px){.dA .drow{grid-template-columns:1fr}.dA .drow .src{grid-column:1}}
+
+/* B: instrument table */
+.dB{background:#fbfaf7;border:1px solid var(--hair);border-radius:6px}
+.dB .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px 16px;border-bottom:1px solid var(--hair);position:sticky;top:0;background:#fbfaf7;z-index:2}
+.dB .chip{font:500 12px var(--mono);padding:6px 10px;border:1px solid var(--hair);border-radius:999px;background:transparent;cursor:pointer;color:var(--ink)}
+.dB .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dB .bar .meta{margin-left:auto;font:12px var(--mono);color:var(--mute)}
+.dB table{width:100%;border-collapse:collapse;font:13px var(--mono)}
+.dB th{font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 12px;border-bottom:1px solid var(--hair);white-space:nowrap}
+.dB th[data-s]{cursor:pointer}
+.dB td{padding:7px 12px;border-bottom:1px solid #ecebe6;vertical-align:middle}
+.dB tr.grp td{background:var(--plate);font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 12px}
+.dB tr.f{cursor:pointer}
+.dB tr.f:hover td{background:#f1efe9}
+.dB td.num{text-align:right;font-weight:600;white-space:nowrap}
+.dB td.unit{color:var(--mute);white-space:nowrap}
+.dB .raw{color:#8a6d00;border-color:#d8c27a;background:#fff6d6}
+.dB .cal{text-transform:none;color:#0b6b4f;border-color:#8fd3bd;background:#e6fbf3}
+.dB tr.x td{background:#f6f5f1;font:12px/1.6 var(--mono);color:var(--mute);padding:10px 12px 14px;word-break:break-word}
+.dB tr.x a{color:var(--ink)}
+.dB .spark{display:block}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font:11px var(--mono);padding:6px 8px;border-radius:4px;z-index:9;display:none;max-width:260px}
+@media(max-width:700px){
+  .dB thead{display:none}
+  .dB table,.dB tbody{display:block}
+  .dB tr.f{display:grid;grid-template-columns:1fr auto auto;gap:0 8px;grid-template-areas:"n u v" "s s s";padding:8px 12px;border-bottom:1px solid #ecebe6}
+  .dB tr.f td{border:0;padding:2px 0}
+  .dB tr.f td.name{grid-area:n} .dB tr.f td.num{grid-area:v}
+  .dB tr.f td.spk{grid-area:s} .dB tr.f td.unit{grid-area:u} .dB tr.f td.rng{display:none}
+  .dB tr.grp,.dB tr.x{display:block} .dB tr.grp td,.dB tr.x td{display:block}
+  .dB .spark{width:100%}
+  .dB .bar .meta{margin-left:0;flex-basis:100%}
+}
+
+/* C: pass log */
+.dC{background:var(--ink);color:var(--on-dark);border-radius:6px;padding:20px 16px 28px}
+@media(min-width:900px){.dC{padding:32px 40px 40px}}
+.dC .day{position:relative;height:64px;margin:6px 0 28px;border-bottom:1px solid #3a3a3a}
+.dC .day .hr{position:absolute;bottom:-18px;font:10px var(--mono);color:#8b8b86;transform:translateX(-50%)}
+.dC .day .p{position:absolute;bottom:0;width:10px;transform:translateX(-50%);border-radius:3px 3px 0 0;cursor:pointer}
+.dC .day .p:hover{outline:2px solid var(--on-dark)}
+.dC .passes{display:grid;gap:14px}
+.dC .pass{display:grid;gap:14px;background:var(--sunk);border-radius:10px;padding:16px;border-left:4px solid var(--c)}
+@media(min-width:900px){.dC .pass{grid-template-columns:220px minmax(0,1fr) minmax(0,1fr)}}
+.dC .when{font:600 22px var(--mono);letter-spacing:-.02em}
+.dC .who{color:#b6b6b0;font-size:13px;margin-top:4px}
+.dC .who a{color:var(--sky)}
+.dC .fr{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
+.dC .fr span{font:500 10px var(--mono);padding:3px 5px;border-radius:3px;background:#2f2f2f}
+.dC .fr span.HR{background:var(--peach);color:var(--ink)} .dC .fr span.FM{background:var(--lilac);color:var(--ink)}
+.dC .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;align-content:start}
+.dC .st{font:12px var(--mono);color:#b6b6b0}
+.dC .st b{display:block;font:600 17px var(--mono);color:var(--on-dark)}
+.dC .st .tag{color:#8b8b86}
+.dC .msg{font:italic 15px/1.4 var(--sans);color:var(--on-dark);border-left:2px solid var(--lilac);padding-left:10px;margin-bottom:8px}
+.dC .empty{font:12px var(--mono);color:#8b8b86;margin-bottom:6px}
+.dC .hrchart{background:#151515;border-radius:8px;padding:8px}
+.dC .legend{display:flex;gap:10px;flex-wrap:wrap;font:10px var(--mono);color:#b6b6b0;margin-top:4px}
+.dC .legend i{display:inline-block;width:10px;height:3px;margin-right:4px;vertical-align:2px}
+.foot{padding:40px 0 60px;color:var(--mute);font-size:13px;max-width:90ch}
+.foot p+p{margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast reveal">
+    <h1>FUNcube-1 telemetry: three directions</h1>
+    <p>Same data in all three. Every number comes from frames received by SatNOGS stations and decoded by this repo's FUNcube-1 decoder.</p>
+  </header>
+
+  <div class="dirlabel reveal"><b>Direction A</b><span>Spacecraft</span><em>One object. The satellite is the interface: faces show their own sun sensor and panel temperature, subsystems sit around it. Scrub through the frames; tap a face or a subsystem for its history and source.</em></div>
+  <section class="dA reveal" id="A"></section>
+
+  <div class="dirlabel reveal" id="b"><b>Direction B</b><span>Instrument table</span><em>Every channel in one dense sheet, grouped by subsystem, with a sparkline across all frames. Filter by subsystem, sort by column, tap a row for formula and provenance. Calibrated vs raw is marked on every value.</em></div>
+  <section class="dB reveal" id="B"></section>
+
+  <div class="dirlabel reveal"><b>Direction C</b><span>Pass log</span><em>Time first. A day strip shows when stations heard the satellite; each pass is a card with who heard it, which frames came down, the spacecraft state then, the fitter messages it was broadcasting, and the one-second sun-sensor minute when a high-resolution frame was caught.</em></div>
+  <section class="dC reveal" id="C"></section>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+'use strict';
+const GROUP_NAMES={header:'Frame',eps:'Power (EPS)',bob:'Body (BOB)',rf:'Radio (RF)',pa:'Power amp (PA)',ants:'Antennas',sw:'Software'};
+const KIND={whole_orbit:'WO',high_resolution:'HR',fitter_message:'FM'};
+const HR_COLORS={sun_sensor_x_plus:'#ff8787',sun_sensor_y_plus:'#74c0fc',sun_sensor_y_minus:'#d0bfff',sun_sensor_z_plus:'#63e6be',sun_sensor_z_minus:'#ffc078'};
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pretty=f=>f.replace(/_/g,' ').replace(/\b3v3\b/,'3.3 V').replace(/\b5v\b/,'5 V').replace(/ plus\b/,' +').replace(/ minus\b/,' −');
+
+let D;
+const isRaw=f=>D.fields[f].unit==='raw';
+function fmt(f,v){
+  if(typeof v==='boolean')return v?'yes':'no';
+  if(typeof v==='string')return v.replace(/_/g,' ');
+  if(isRaw(f))return String(v);
+  return Math.abs(v)>=100?v.toFixed(0):v.toFixed(1);
+}
+// unit shown next to a value: the cited unit, 'raw', or the honest gap
+function unitText(f){const u=D.fields[f].unit;return u==='units not published'?'(no unit)':u}
+function unitTag(f){
+  const m=D.fields[f];
+  if(m.unit==='raw')return '<span class="tag raw">raw</span>';
+  return `<span class="tag cal">${esc(m.unit==='units not published'?'calibrated · no unit':m.unit)}</span>`;
+}
+const hhmm=t=>t.slice(11,16);
+function spark(vals,w=120,h=26,stroke='currentColor'){
+  const nums=vals.map(v=>typeof v==='boolean'?(v?1:0):v);
+  const lo=Math.min(...nums),hi=Math.max(...nums),r=hi-lo||1;
+  const pts=nums.map((v,i)=>`${(i/(nums.length-1)*(w-4)+2).toFixed(1)},${(h-3-(v-lo)/r*(h-6)).toFixed(1)}`).join(' ');
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${stroke}" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
+function sourceLine(f){
+  const m=D.fields[f];
+  if(!m.conversion)return 'raw count: no published calibration cited, shown as transmitted';
+  const unit=m.unit_source?` · unit <a href="${esc(m.unit_source)}">FUNcube Handbook</a>`:' · unit not published';
+  return `${esc(m.conversion)} · <a href="${esc(m.source)}">gr-satellites funcube.py</a>${unit}`;
+}
+
+/* Direction A */
+function buildA(){
+  const root=$('#A');let cur=D.frames.length-1,sel='eps';
+  const n=D.frames.length;
+  const SUNS=['sun_sensor_x_plus','sun_sensor_y_plus','sun_sensor_z_plus'];
+  const sunMax=Math.max(1,...SUNS.flatMap(f=>D.series[f]));
+  root.innerHTML=`
+   <div>
+     <svg viewBox="-110 0 740 470" id="Asvg" role="img" aria-label="FUNcube-1 schematic"></svg>
+     <div class="faces" id="Afaces"></div>
+     <div class="scrub">
+       <div class="row"><span id="Awhen"></span><span id="Awho"></span></div>
+       <input type="range" min="0" max="${n-1}" value="${cur}" id="Arange" aria-label="frame">
+       <div class="ticks" id="Aticks">${D.frames.map(f=>`<i class="${KIND[f.payload_kind]}"></i>`).join('')}</div>
+       <div class="row" style="margin-top:6px"><span>${hhmm(D.frames[0].time)} UTC</span><span>WO · <span style="color:var(--orange)">HR</span> · FM frames</span><span>${hhmm(D.frames[n-1].time)} UTC</span></div>
+     </div>
+   </div>
+   <div class="subs" id="Asubs"></div>
+   <div class="drawer" id="Adrawer"></div>`;
+  const SUBS={
+    eps:['battery_voltage','total_photo_current','total_system_current','battery_temp','reboot_count'],
+    rf:['rf_temperature','rx_current','tx_current_3v3','tx_current_5v','rx_rssi'],
+    pa:['pa_forward_power','pa_reverse_power','pa_board_current','pa_board_temperature'],
+    sw:['sequence_number','in_eclipse_mode','in_safe_mode','dtmf_command_count'],
+  };
+  const v=f=>D.series[f][cur];
+  function drawSvg(){
+    // face tint scales with this face's sun sensor against the highest reading in the data set
+    const shade=s=>{const t=Math.min(s/sunMax,1);return `rgb(${Math.round(205+t*50)},${Math.round(205+t*10)},${Math.round(205-t*120)})`};
+    const cx=260,cy=210,s=120,P=(x,y)=>`${x},${y}`;
+    const top=[P(cx,cy-s),P(cx+s*0.87,cy-s/2),P(cx,cy),P(cx-s*0.87,cy-s/2)].join(' ');
+    const left=[P(cx-s*0.87,cy-s/2),P(cx,cy),P(cx,cy+s),P(cx-s*0.87,cy+s/2)].join(' ');
+    const right=[P(cx,cy),P(cx+s*0.87,cy-s/2),P(cx+s*0.87,cy+s/2),P(cx,cy+s)].join(' ');
+    const ant=[0,1,2,3].map(i=>{
+      const x=cx-60+i*40,y=cy+s-(i%2?10:30)+20;
+      return v('ants_deployment_'+i)
+        ?`<line x1="${x}" y1="${y}" x2="${x+(i<2?-90:90)}" y2="${y+95}" stroke="#151615" stroke-width="3" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="4" fill="#151615"/>`
+        :`<line x1="${x}" y1="${y}" x2="${x+(i<2?-24:24)}" y2="${y+6}" stroke="#7d7d78" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 4"/>`;
+    }).join('');
+    const call=(x,y,ax,ay,label,f1,f2)=>{const a=x<cx?'end':'start';return `<g class="cl"><line x1="${ax}" y1="${ay}" x2="${x}" y2="${y+4}" stroke="#151615" stroke-width="1"/><circle cx="${ax}" cy="${ay}" r="3" fill="#151615"/>
+      <text class="callout" x="${x}" y="${y-14}" text-anchor="${a}">${label}</text>
+      <text class="callout" x="${x}" y="${y+2}" text-anchor="${a}"><tspan class="v">${fmt(f1,v(f1))}</tspan> sun, raw</text>
+      ${f2?`<text class="callout" x="${x}" y="${y+18}" text-anchor="${a}"><tspan class="v">${fmt(f2,v(f2))}</tspan> panel temp</text>`:''}</g>`};
+    $('#Asvg').innerHTML=`
+      <polygon class="face" data-f="sun_sensor_z_plus" points="${top}" fill="${shade(v(SUNS[2]))}" stroke="#151615" stroke-width="1.5"/>
+      <polygon class="face" data-f="sun_sensor_y_plus" points="${left}" fill="${shade(v(SUNS[1]))}" stroke="#151615" stroke-width="1.5"/>
+      <polygon class="face" data-f="sun_sensor_x_plus" points="${right}" fill="${shade(v(SUNS[0]))}" stroke="#151615" stroke-width="1.5"/>
+      <text x="${cx}" y="${cy-s/2+5}" text-anchor="middle" class="callout">+Z</text>
+      <text x="${cx-s*0.45}" y="${cy+s/2}" text-anchor="middle" class="callout">+Y</text>
+      <text x="${cx+s*0.45}" y="${cy+s/2}" text-anchor="middle" class="callout">+X</text>
+      ${ant}
+      ${call(470,60,cx+30,cy-s*0.62,'+Z face','sun_sensor_z_plus')}
+      ${call(50,170,cx-s*0.6,cy+s*0.2,'+Y face','sun_sensor_y_plus','solar_panel_temp_y_plus')}
+      ${call(470,250,cx+s*0.6,cy+s*0.25,'+X face','sun_sensor_x_plus','solar_panel_temp_x_plus')}
+      <text class="callout cl" x="20" y="430" fill="#57544d">far side: −X panel <tspan class="v">${fmt('solar_panel_temp_x_minus',v('solar_panel_temp_x_minus'))}</tspan>  −Y panel <tspan class="v">${fmt('solar_panel_temp_y_minus',v('solar_panel_temp_y_minus'))}</tspan> temp · panel temps: unit not published</text>
+      <text class="callout cl" x="20" y="452" fill="#57544d">antennas ${[0,1,2,3].map(i=>v('ants_deployment_'+i)?'out':'stowed').join(' · ')} · ${v('in_eclipse_mode')?'IN ECLIPSE':'sunlit'}</text>
+      <text class="callout cl" x="20" y="24" fill="#57544d">schematic · faces as named in the AMSAT-UK spec</text>`;
+    $('#Afaces').innerHTML=[['−X',null,'solar_panel_temp_x_minus'],['−Y',null,'solar_panel_temp_y_minus'],['+Z','sun_sensor_z_plus',null],['+Y','sun_sensor_y_plus','solar_panel_temp_y_plus'],['+X','sun_sensor_x_plus','solar_panel_temp_x_plus']].map(([n,a,b])=>`<span>${n}${a?` sun <b>${v(a)}</b> raw`:''}</span><span>${b?`panel <b>${fmt(b,v(b))}</b>`:''}</span>`).join('')+`<span style="grid-column:1/-1;color:var(--mute)">panel temp unit not published · antennas ${[0,1,2,3].map(i=>v('ants_deployment_'+i)?'out':'stowed').join(' ')} · ${v('in_eclipse_mode')?'in eclipse':'sunlit'}</span>`;
+    root.querySelectorAll('.face').forEach(p=>p.onclick=()=>{sel=p.dataset.f;render()});
+  }
+  function valCell(f){
+    const x=v(f);
+    if(typeof x!=='number')return `${fmt(f,x)} <span class="tag">flag</span>`;
+    return `${fmt(f,x)} ${isRaw(f)?'<span class="tag">raw</span>':esc(unitText(f))}`;
+  }
+  function drawSubs(){
+    $('#Asubs').innerHTML=Object.entries(SUBS).map(([g,fs])=>`
+      <div class="sub ${sel===g?'sel':''}" data-g="${g}"><h3>${GROUP_NAMES[g]}</h3>
+      ${fs.map(f=>`<div class="kv"><span>${pretty(f)}</span><span>${valCell(f)}</span></div>`).join('')}</div>`).join('');
+    root.querySelectorAll('.sub').forEach(d=>d.onclick=()=>{sel=d.dataset.g;render()});
+  }
+  function drawDrawer(){
+    const fs=(SUBS[sel]||[sel]).filter(f=>typeof D.series[f][0]==='number');
+    const fr=D.frames[cur];
+    $('#Adrawer').innerHTML=`<h4>${SUBS[sel]?GROUP_NAMES[sel]:pretty(sel)} across all ${n} frames</h4>
+      ${fs.map(f=>`<div class="drow"><span>${pretty(f)}</span>${spark(D.series[f],300,28,'#ffc078')}<span class="src">${sourceLine(f)}</span></div>`).join('')}
+      <div style="margin-top:8px;color:#9a9a94">Frame ${cur+1}/${n}: ${esc(fr.payload_kind.replace('_',' '))}, ${esc(fr.time)}, station ${esc(fr.station_name)} · <a href="${esc(fr.observation_url)}">observation ${fr.observation_id}</a> · CC BY-SA</div>`;
+    $('#Adrawer').querySelectorAll('.spark').forEach(s=>{s.style.width='100%'});
+  }
+  function render(){
+    const fr=D.frames[cur];
+    $('#Awhen').textContent=fr.time.replace('T',' ').replace('Z',' UTC');
+    $('#Awho').textContent=`${fr.station_name} · ${KIND[fr.payload_kind]} frame ${fr.frame_type}`;
+    root.querySelectorAll('#Aticks i').forEach((t,i)=>t.classList.toggle('on',i===cur));
+    drawSvg();drawSubs();drawDrawer();
+  }
+  $('#Arange').oninput=e=>{cur=+e.target.value;render()};
+  render();
+}
+
+/* Direction B */
+function buildB(){
+  const root=$('#B');let group='all',sortKey=null,open=null;
+  const groups=['all',...new Set(Object.values(D.fields).map(m=>m.group))];
+  const cal=Object.values(D.fields).filter(m=>m.conversion).length;
+  function rows(){
+    let fs=Object.keys(D.fields).filter(f=>group==='all'||D.fields[f].group===group);
+    if(sortKey==='name')fs.sort();
+    if(sortKey==='unit')fs.sort((a,b)=>isRaw(a)-isRaw(b));
+    let out='',last=null;
+    for(const f of fs){
+      const m=D.fields[f],s=D.series[f],lv=D.latest[f].value;
+      if(!sortKey&&m.group!==last){out+=`<tr class="grp"><td colspan="5">${GROUP_NAMES[m.group]}</td></tr>`;last=m.group}
+      const numeric=typeof s[0]==='number'&&m.group!=='header';
+      const rng=numeric?`${fmt(f,Math.min(...s))} – ${fmt(f,Math.max(...s))}`:'';
+      out+=`<tr class="f" data-f="${f}"><td class="name">${pretty(f)}</td><td class="num">${fmt(f,lv)}</td><td class="unit">${numeric?unitTag(f):'<span class="tag">'+(typeof lv==='boolean'?'flag':'enum')+'</span>'}</td><td class="spk">${numeric?spark(s):''}</td><td class="rng unit">${rng}</td></tr>`;
+      if(open===f){
+        const fr=D.frames[D.latest[f].frame];
+        out+=`<tr class="x"><td colspan="5">${sourceLine(f)}<br>latest from ${esc(fr.time)} · ${esc(fr.station_name)} · <a href="${esc(fr.observation_url)}">observation ${fr.observation_id}</a> · transmitted ${esc(String(D.latest[f].raw))}</td></tr>`;
+      }
+    }
+    return out;
+  }
+  function render(){
+    root.innerHTML=`<div class="bar">${groups.map(g=>`<button class="chip ${g===group?'on':''}" data-g="${g}">${g==='all'?'All':GROUP_NAMES[g]}</button>`).join('')}
+      <span class="meta">${Object.keys(D.fields).length} fields · ${cal} calibrated · ${D.frames.length} frames</span></div>
+      <table><thead><tr><th data-s="name">Channel</th><th style="text-align:right">Latest</th><th data-s="unit">Unit</th><th>All frames</th><th>Range</th></tr></thead><tbody>${rows()}</tbody></table>`;
+    root.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{group=b.dataset.g;render()});
+    root.querySelectorAll('th[data-s]').forEach(t=>t.onclick=()=>{sortKey=sortKey===t.dataset.s?null:t.dataset.s;render()});
+    root.querySelectorAll('tr.f').forEach(r=>{
+      r.onclick=()=>{open=open===r.dataset.f?null:r.dataset.f;render()};
+      const sv=r.querySelector('.spark');if(!sv)return;
+      sv.onmousemove=e=>{const b=sv.getBoundingClientRect();const i=Math.max(0,Math.min(D.frames.length-1,Math.round((e.clientX-b.left)/b.width*(D.frames.length-1))));const f=r.dataset.f,fr=D.frames[i];
+        const t=$('#tip');t.style.display='block';t.style.left=(e.clientX+12)+'px';t.style.top=(e.clientY+12)+'px';
+        t.textContent=`${fmt(f,D.series[f][i])} · ${fr.time.slice(11,19)} UTC · ${fr.station_name}`};
+      sv.onmouseleave=()=>{$('#tip').style.display='none'};
+    });
+  }
+  render();
+}
+
+/* Direction C */
+function buildC(){
+  const root=$('#C');
+  const byObs=[];
+  D.frames.forEach(f=>{let p=byObs.find(o=>o.id===f.observation_id);if(!p){p={id:f.observation_id,frames:[]};byObs.push(p)}p.frames.push(f)});
+  const day0=Date.parse(D.frames[0].time.slice(0,10)+'T00:00:00Z');
+  const pct=t=>(Date.parse(t)-day0)/864e5*100;
+  const lastIdx=p=>p.frames[p.frames.length-1].index;
+  const col=p=>D.series.in_eclipse_mode[lastIdx(p)]?'var(--sky)':'var(--peach)';
+  const hrs=[0,3,6,9,12,15,18,21,24].map(h=>`<span class="hr" style="left:${h/24*100}%">${String(h).padStart(2,'0')}</span>`).join('');
+  const bars=byObs.map((p,i)=>`<span class="p" data-i="${i}" style="left:${pct(p.frames[0].time)}%;height:${16+p.frames.length*10}px;background:${col(p)}" title="${esc(p.frames[0].station_name)}"></span>`).join('');
+  const hrChart=h=>{
+    // one thin row per sensor: five overlaid lines spinning every second were unreadable
+    const W=360,RH=22,keys=Object.keys(HR_COLORS),H=RH*keys.length;
+    const mx=Math.max(1,...h.samples.flatMap(s=>keys.map(k=>s[k])));
+    const rows=keys.map((k,r)=>{const pts=h.samples.map((s,i)=>`${(i/(h.samples.length-1)*(W-8)+4).toFixed(1)},${(r*RH+RH-3-s[k]/mx*(RH-6)).toFixed(1)}`).join(' ');return `<line x1="0" x2="${W}" y1="${r*RH+RH-3}" y2="${r*RH+RH-3}" stroke="#2c2c2c"/><polyline points="${pts}" fill="none" stroke="${HR_COLORS[k]}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`}).join('');
+    return `<div class="hrchart"><svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none">${rows}</svg>
+      <div class="legend">${keys.map(k=>`<span><i style="background:${HR_COLORS[k]}"></i>${pretty(k).replace('sun sensor ','')}</span>`).join('')}<span>top to bottom · ${h.samples.length} samples, ${D.satellite.hr_sample_period_s} s apart · sun sensors, raw, shared scale to ${mx}</span></div></div>`;
+  };
+  const cards=byObs.map((p,i)=>{
+    const first=p.frames[0],idx=lastIdx(p),s=f=>D.series[f][idx];
+    const msgs=D.fitter_messages.filter(m=>p.frames.some(f=>f.index===m.frame));
+    const hr=D.high_resolution.filter(h=>p.frames.some(f=>f.index===h.frame));
+    const stat=(label,f)=>`<div class="st">${label}<b>${fmt(f,s(f))} <span style="font-size:11px;font-weight:400">${isRaw(f)?'<span class="tag">raw</span>':esc(unitText(f))}</span></b></div>`;
+    const blank=msgs.filter(m=>!m.text).length;
+    return `<article class="pass" id="pass${i}" style="--c:${col(p)}">
+      <div><div class="when">${hhmm(first.time)}<span style="font-size:13px;color:#8b8b86"> UTC ${first.time.slice(0,10)}</span></div>
+        <div class="who">${esc(first.station_name)} · ${esc(first.observer)}<br><a href="${esc(first.observation_url)}">observation ${first.observation_id}</a> · CC BY-SA</div>
+        <div class="fr">${p.frames.map(f=>`<span class="${KIND[f.payload_kind]}">${KIND[f.payload_kind]} ${f.frame_type}</span>`).join('')}</div>
+        <div class="who" style="margin-top:8px">${s('in_eclipse_mode')?'in eclipse':'sunlit'} · seq ${s('sequence_number')}</div></div>
+      <div class="stats">${stat('battery voltage','battery_voltage')}${stat('photo current','total_photo_current')}${stat('panel +X temp','solar_panel_temp_x_plus')}${stat('RF temp','rf_temperature')}${stat('PA forward power','pa_forward_power')}${stat('system current','total_system_current')}</div>
+      <div>${msgs.filter(m=>m.text).map(m=>`<p class="msg">“${esc(m.text)}”</p>`).join('')}
+        ${blank?`<p class="empty">${blank} fitter slot${blank>1?'s':''} empty</p>`:''}
+        ${hr.map(hrChart).join('')}
+        ${!msgs.length&&!hr.length?'<p class="empty">whole-orbit frames only: that payload is not decoded yet</p>':''}</div>
+    </article>`;
+  }).reverse().join('');
+  root.innerHTML=`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:12px var(--mono);color:#b6b6b0"><span>${D.frames[0].time.slice(0,10)} · ${byObs.length} passes · ${new Set(D.frames.map(f=>f.station_name)).size} stations</span><span>bar height = frames received · <span style="color:var(--peach)">sunlit</span> / <span style="color:var(--sky)">eclipse</span></span></div>
+    <div class="day">${hrs}${bars}</div><div class="passes">${cards}</div>`;
+  root.querySelectorAll('.day .p').forEach(b=>b.onclick=()=>$('#pass'+b.dataset.i).scrollIntoView({behavior:'smooth',block:'center'}));
+}
+
+function foot(){
+  const stations=[...new Set(D.frames.map(f=>`${f.station_name} (${f.observer})`))];
+  $('#foot').innerHTML=`<p><b>Data:</b> ${esc(D.credit)} Stations: ${stations.map(esc).join(', ')}. Licence ${esc(D.licence)}.</p>
+   <p><b>Decoding:</b> bit layout from the <a href="${esc(D.satellite.spec)}">AMSAT-UK FUNcube-1 downlink data spec</a>. Calibrated channels use the formulas in gr-satellites python/telemetry/funcube.py (GPL-3.0-or-later), cited per field; units are shown only where the FUNcube Handbook names them. Every other channel is the raw transmitted count, marked <span class="tag">raw</span>.</p>`;
+}
+
+fetch('data/funcube1.json').then(r=>r.json()).then(d=>{
+  D=d;buildA();buildB();buildC();foot();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.01});
+  document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+  // full-page capture never scrolls, so reveal anything the observer has not reached
+  setTimeout(()=>document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in')),1200);
+  document.body.dataset.ready='1';
+});
+</script>
+</body>
+</html>

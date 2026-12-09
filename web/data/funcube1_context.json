@@ -1,0 +1,89 @@
+{
+ "fetched_at": "2026-12-02T04:56:54Z",
+ "satnogs_db": {
+  "record": {
+   "sat_id": "OTOF-8025-8953-4756-4779",
+   "norad_cat_id": 39444,
+   "norad_follow_id": null,
+   "name": "FUNCUBE-1",
+   "names": "AO-73",
+   "image": "satellites/FUNCUBE-1.jpg",
+   "status": "in orbit",
+   "decayed": null,
+   "launched": "2013-11-21T00:00:00Z",
+   "deployed": null,
+   "website": "https://funcube.org.uk/",
+   "operator": "None",
+   "countries": "GB,NL",
+   "telemetries": [],
+   "updated": "2026-06-27T19:31:47.296053Z",
+   "citation": "https://en.wikipedia.org/wiki/FUNcube-1",
+   "is_frequency_violator": false,
+   "associated_satellites": [],
+   "reception_status": "Unknown",
+   "reception_evidence": {
+    "urls": []
+   }
+  },
+  "source": "https://db.satnogs.org/api/satellites/?norad_cat_id=39444&format=json"
+ },
+ "satcat": {
+  "record": {
+   "OBJECT_NAME": "FUNCUBE-1 (AO-73)",
+   "OBJECT_ID": "2013-066AE",
+   "NORAD_CAT_ID": 39444,
+   "OBJECT_TYPE": "PAY",
+   "OPS_STATUS_CODE": "+",
+   "OWNER": "UK",
+   "LAUNCH_DATE": "2013-11-21",
+   "LAUNCH_SITE": "DLS",
+   "DECAY_DATE": "",
+   "PERIOD": 95.27,
+   "INCLINATION": 97.85,
+   "APOGEE": 556,
+   "PERIGEE": 507,
+   "RCS": 0.0552,
+   "DATA_STATUS_CODE": "",
+   "ORBIT_CENTER": "EA",
+   "ORBIT_TYPE": "ORB"
+  },
+  "source": "https://celestrak.org/satcat/records.php?CATNR=39444"
+ },
+ "tle": {
+  "name": "FUNCUBE-1 (AO-73)",
+  "line1": "1 39444U 13066AE  26335.92025215  .00005507  00000+0  32423-3 0  9998",
+  "line2": "2 39444  97.8494 311.3297 0034652 355.5508   4.5408 15.11554326704986",
+  "source": "https://celestrak.org/NORAD/elements/gp.php?CATNR=39444&FORMAT=tle"
+ },
+ "stations": [
+  {
+   "id": 2107,
+   "name": "JH4XSY-pi",
+   "lat": 36.0697,
+   "lng": 140.2072,
+   "source": "https://network.satnogs.org/api/stations/?id=2107&format=json"
+  },
+  {
+   "id": 2202,
+   "name": "EU1AEM",
+   "lat": 53.902,
+   "lng": 27.047,
+   "source": "https://network.satnogs.org/api/stations/?id=2202&format=json"
+  },
+  {
+   "id": 5345,
+   "name": "YetiBadger.com - SAT1",
+   "lat": 39.37,
+   "lng": -104.86,
+   "source": "https://network.satnogs.org/api/stations/?id=5345&format=json"
+  },
+  {
+   "id": 5354,
+   "name": "Nashville GA Discone",
+   "lat": 31.2,
+   "lng": -83.3,
+   "source": "https://network.satnogs.org/api/stations/?id=5354&format=json"
+  }
+ ],
+ "stations_without_location": []
+}

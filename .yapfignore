@@ -1,0 +1,5 @@
+satnogsdecoders/_version.py
+satnogsdecoders/decoder
+.tox
+build
+contrib

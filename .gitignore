@@ -1,0 +1,15 @@
+!/satnogsdecoders/decoder/__init__.py
+*.pyc
+*~
+/*.egg-info/
+/.tox
+/build/
+/dist/
+/satnogsdecoders/decoder/
+js/
+*.tgz
+node_modules/
+/ref/
+
+# local run output (raw frame caches)
+/out/

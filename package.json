@@ -1,0 +1,15 @@
+{
+  "name": "@librespace/satnogs-decoders",
+  "version": "1.0.0",
+  "description": "SatNOGS decoders compiled to JavaScript",
+  "main": "index.js",
+  "files": [
+    "js/*.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders.git"
+  },
+  "author": "SatNOGS",
+  "license": "AGPL-3.0"
+}

@@ -1,0 +1,10 @@
+---
+yaml-files:
+  - '*.yaml'
+  - '*.yml'
+  - '.yamllint'
+  - '*.ksy'
+extends: default
+rules:
+  line-length:
+    max: 190

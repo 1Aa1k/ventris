@@ -1,0 +1,2818 @@
+{
+ "norad_cat_id": 47945,
+ "source": "SatNOGS Network observations",
+ "licence": "CC BY-SA 4.0",
+ "credit": "SatNOGS Network observers; each frame links its observation",
+ "frames": [
+  {
+   "observation_id": 14532282,
+   "observation_url": "https://network.satnogs.org/observations/14532282/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-17T21:34:15Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/17/21/14532282/data_14532282_2026-07-17T21-34-15_g0",
+   "role": "beacon",
+   "frame_hex": "86a24040404060929260aaa640e103f0556e695361742d37"
+  },
+  {
+   "observation_id": 14532282,
+   "observation_url": "https://network.satnogs.org/observations/14532282/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-17T21:34:18Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/17/21/14532282/data_14532282_2026-07-17T21-34-18_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000272c320744fb0101010101"
+  },
+  {
+   "observation_id": 14532282,
+   "observation_url": "https://network.satnogs.org/observations/14532282/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-17T21:34:46Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/17/21/14532282/data_14532282_2026-07-17T21-34-46_g0",
+   "role": "other_type",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000272f36be5a0182015a01e64038020b03a50104002400020002000000000002000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111500008b010600050500000000e90000000000000000000000b301010008000800060006000000000001030200000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14532282,
+   "observation_url": "https://network.satnogs.org/observations/14532282/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-17T21:35:00Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/17/21/14532282/data_14532282_2026-07-17T21-35-00_g0",
+   "role": "other_type",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002731373a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14532282,
+   "observation_url": "https://network.satnogs.org/observations/14532282/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-17T21:35:14Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/17/21/14532282/data_14532282_2026-07-17T21-35-14_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000027333314b1bf6204a9626f42f10100000c00000003000200"
+  },
+  {
+   "observation_id": 14532282,
+   "observation_url": "https://network.satnogs.org/observations/14532282/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-17T21:35:36Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/17/21/14532282/data_14532282_2026-07-17T21-35-36",
+   "role": "other_type",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002735345c0000000000000000000000000000000000000000000000001900060603444204004442000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14532282,
+   "observation_url": "https://network.satnogs.org/observations/14532282/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-17T21:35:42Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/17/21/14532282/data_14532282_2026-07-17T21-35-42_g0",
+   "role": "other_type",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000273735a92015de14c014d0401f0027001c0000002600010000000100020003000300030000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111500006c1e08000505a6ff00ffee0000000000000000000000b50100000a000a000a0008000000000001030100000002020404000000000000000000000500000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14532282,
+   "observation_url": "https://network.satnogs.org/observations/14532282/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-17T21:36:24Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/17/21/14532282/data_14532282_2026-07-17T21-36-24_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000273d331432d46304ef626f42f10100000c00000003000200"
+  },
+  {
+   "observation_id": 14532282,
+   "observation_url": "https://network.satnogs.org/observations/14532282/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-17T21:37:42Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/17/21/14532282/data_14532282_2026-07-17T21-37-42",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000027473314b6e9640436636f42f10100000c00000003000200"
+  },
+  {
+   "observation_id": 14561508,
+   "observation_url": "https://network.satnogs.org/observations/14561508/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-20T21:14:49Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/20/21/14561508/data_14561508_2026-07-20T21-14-49",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000b132320744fd0101010101"
+  },
+  {
+   "observation_id": 14561508,
+   "observation_url": "https://network.satnogs.org/observations/14561508/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-20T21:17:02Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/20/21/14561508/data_14561508_2026-07-20T21-17-02_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000b1453314339ad413dc527342f10100000c00000003000200"
+  },
+  {
+   "observation_id": 14561508,
+   "observation_url": "https://network.satnogs.org/observations/14561508/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-20T21:18:20Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/20/21/14561508/data_14561508_2026-07-20T21-18-20",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000b14e331497afd51323537342f10100000c00000003000200"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:31:38Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-31-38",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000027fb36be8201aa013201e640f903ca02000004001b00000002000000000002000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101500000bdc0800050500000000ea0000000000000000000000b40101000a000900080007000000000001040200000000000000000000000000000000000500000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:32:46Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-32-46_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002805320744fa0101010101"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:33:08Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-33-08",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002807320744f90101010101"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:33:10Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-33-10_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000028083314136c7a04a0f97542f20100000600000003000200"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:33:16Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-33-16_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002809320744fa0101010101"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:33:24Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-33-24_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000280a345c0000000000000000000000000000000000000000000000001900070703064902000649000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:33:31Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-33-31_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000280b320744f90101010101"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:33:39Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-33-39_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000280c35a9ed1bc31b8004e4400301350013005c00260001000000010002000500030003000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010150000fd9401000505a6ff00ffee0000000000000000000000b50100000a000a000a0009000000000001030100000002020404000000005603000000000600000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:33:47Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-33-47_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000280d320744fe0101010101"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:33:53Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-33-53_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000280e36be6e0182011101d240e7030d03000004001b000000020000000000020004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001715000087db0800050500000000ea0000000000000000000000b40101000a000900080008000000000001030200000000000000000000000000000000000500000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:34:01Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-34-01_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000280f320744000201010101"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:34:06Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-34-06_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002810373a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:34:16Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-34-16_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002811320744ff0101010101"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:34:21Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-34-21_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000028123314df807b04e6f97542f20100000600000003000200"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:34:32Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-34-32_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002813320744fe0101010101"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:34:35Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-34-35_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002814345c00000000000000000000000000000000000000000000000019000707034e4902004e49000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:34:47Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-34-47_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002815320744fc0101010101"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:34:57Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-34-57",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000281635a92202bf013401bd40310007001c000000260001000000010002000500000003000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010150000b59401000505a6ff00ffee0000000000000000000000b50100000a000a000a0009000000000001030100000002020404000000000000000000000600000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:35:02Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-35-02_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002817320744f40101010101"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:35:03Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-35-03_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000281836bea70257026e01d24025000e00000000001b000000020000000000020004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001115000042db0800050500000000ea0000000000000000000000b401010009000900080008000000000001030200000000000000000000000000000000000500000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:35:17Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-35-17_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002819320744000201010101"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:35:25Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-35-25_1",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000281a373a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:35:31Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-35-31_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000281b331418967c042dfa7542f20100000600000003000200"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:35:32Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-35-32_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000281c320744000201010101"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:35:47Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-35-47_g1",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000281e320744fc0101010101"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:36:03Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-36-03_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002820320744fa0101010101"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:36:07Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-36-07",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000281f35a9320133012001bd401d0007001c0000002600010000000100020005000000030000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111500006f9401000505a6ff00ffee0000000000000000000000b501000009000a00090009000000000001030100000002020404000000000000000000000600000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:36:18Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-36-18_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002822320744fc0101010101"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:36:28Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-36-28_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002823373a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:36:33Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-36-33_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002824320744fb0101010101"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:36:42Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-36-42_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000028253314fda97d0474fa7542f20100000600000003000200"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:36:48Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-36-48_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002826320744ff0101010101"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:36:56Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-36-56_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002827345c0000000000000000000000000000000000000000000000001900070703ee490200ee49000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:37:03Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-37-03_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002828320744fd0101010101"
+  },
+  {
+   "observation_id": 14578458,
+   "observation_url": "https://network.satnogs.org/observations/14578458/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-22T21:37:10Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/22/21/14578458/data_14578458_2026-07-22T21-37-10_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000282935a91e0133013401bd401d0007001c000000260001000000010002000300030003000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000017150000289401000505a6ff00ffee0000000000000000000000b501000009000a00090009000000000001030100000002020404000000000000000000000700000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14595774,
+   "observation_url": "https://network.satnogs.org/observations/14595774/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-24T21:50:48Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/24/21/14595774/data_14595774_2026-07-24T21-50-48_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002511373a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14595774,
+   "observation_url": "https://network.satnogs.org/observations/14595774/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-24T21:51:01Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/24/21/14595774/data_14595774_2026-07-24T21-51-01_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000251333148be82504c9a07842f30100000c00000003000200"
+  },
+  {
+   "observation_id": 14595774,
+   "observation_url": "https://network.satnogs.org/observations/14595774/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-24T21:52:12Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/24/21/14595774/data_14595774_2026-07-24T21-52-12_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000251d3314b9fd260410a17842f30100000c00000003000200"
+  },
+  {
+   "observation_id": 14611419,
+   "observation_url": "https://network.satnogs.org/observations/14611419/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-26T20:36:17Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/26/20/14611419/data_14611419_2026-07-26T20-36-17_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700007f17320744fb0101010101"
+  },
+  {
+   "observation_id": 14611419,
+   "observation_url": "https://network.satnogs.org/observations/14611419/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-26T20:37:17Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/26/20/14611419/data_14611419_2026-07-26T20-37-17_g1",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700007f203314b218390e7c327b42f30100000c00000003000200"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:29:32Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-29-32_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af04345c0000000000000000000000000000000000000000000000001900060703889e1000889e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:29:35Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-29-35",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af03320744fa0101010101"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:29:51Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-29-51",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af05320744fc0101010101"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:30:29Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-30-29_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af0b320744fa0101010101"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:30:44Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-30-44_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af0e320744fc0101010101"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:31:06Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-31-06",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af0f35a9821604165f16e440570098007a005000320001000000010002000500030003000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011150000174604000505a6ff00ffef0000000000000000000000b60100000a000a000a0008000000000001040100000002020404000000000000000000000600000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:31:07Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-31-07",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af10320744fc0101010101"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:31:12Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-31-12_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af1136be46016e013201d2404b03d403a8010a002400020002000000000002000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111500005b7b0200050500000000ea0000000000000000000000b401010008000800060006000000000001030200000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:31:14Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-31-14_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af12320744fb0101010101"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:31:40Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-31-40_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af15331415929613b9907c42f30100000c00000003000200"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:31:44Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-31-44_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af16320744fc0101010101"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:31:55Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-31-55_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af17345c0000000000000000000000000000000000000000000000001900070703289f1000289f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:32:00Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-32-00_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af18320744fe0101010101"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:32:09Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-32-09_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af1935a90e023102c001bd40310007001c000000260001000000010002000500000003000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011150000d04504000505a6ff00ffef0000000000000000000000b60100000a000a000a0009000000000001030100000002020404000000000000000000000600000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:32:15Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-32-15_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af1a320744fc0101010101"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:32:24Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-32-24_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af1b36becc031c04a702d2402b00020000000000240002000200000000000200040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011150000177b0200050500000000ea0000000000000000000000b401010008000800060006000000000001030200000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:32:30Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-32-30_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af1c320744fb0101010101"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:32:37Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-32-37_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af1d373a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:32:51Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-32-51_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af1f3314c3a69713ff907c42f30100000c00000003000200"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:32:53Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-32-53",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af1e320744f60101010101"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:33:01Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-33-01_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af20320744f90101010101"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:33:05Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-33-05_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af21345c0000000000000000000000000000000000000000000000001900070703709f1000709f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:33:31Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-33-31_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af24320744fb0101010101"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:33:34Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-33-34_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af2536be6e0182015a01d2401800170000000000240002000200000000000200040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011150000d87a0200050500000000ea0000000000000000000000b401010007000800060006000000000001030200000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:33:46Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-33-46_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af26320744fe0101010101"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:33:48Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-33-48_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af27373a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:34:01Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-34-01_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af28320744f90101010101"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:34:02Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-34-02_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af2933147bbb981345917c42f30100000c00000003000200"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:34:16Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-34-16_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af2b320744fe0101010101"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:34:24Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-34-24",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af2a345c0000000000000000000000000000000000000000000000001900070703c09f1000c09f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:34:32Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-34-32_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af2d320744000201010101"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:34:38Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-34-38",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af2c35a91e0133013401bd401d0007001c0000003200010000000100020005000300030000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111500004a4504000505a6ff00ffef0000000000000000000000b601000009000a00090008000000000001030100000002020404000000000000000000000500000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:34:44Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-34-44_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af2e36be320132013201d24015001700000000001b0002000200000000000200040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011150000937a0200050500000000ea0000000000000000000000b401010007000800060006000000000001030200000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:34:47Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-34-47_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af2f320744fd0101010101"
+  },
+  {
+   "observation_id": 14621148,
+   "observation_url": "https://network.satnogs.org/observations/14621148/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-27T21:34:58Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/27/21/14621148/data_14621148_2026-07-27T21-34-58_g0",
+   "role": "index_pass",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000af30373a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14628048,
+   "observation_url": "https://network.satnogs.org/observations/14628048/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-07-28T22:26:02Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/28/22/14628048/data_14628048_2026-07-28T22-26-02_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000df12320744fd0101010101"
+  },
+  {
+   "observation_id": 14628048,
+   "observation_url": "https://network.satnogs.org/observations/14628048/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-07-28T22:26:46Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/28/22/14628048/data_14628048_2026-07-28T22-26-46_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000df183314ffc6f41820ef7d42f30100000c00000003000200"
+  },
+  {
+   "observation_id": 14635901,
+   "observation_url": "https://network.satnogs.org/observations/14635901/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-07-29T23:20:15Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/29/23/14635901/data_14635901_2026-07-29T23-20-15",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000028d5320744f90101010101"
+  },
+  {
+   "observation_id": 14635901,
+   "observation_url": "https://network.satnogs.org/observations/14635901/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-07-29T23:20:40Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/29/23/14635901/data_14635901_2026-07-29T23-20-40_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000028da331417e891043f4d7f42f40100000600000003000200"
+  },
+  {
+   "observation_id": 14635901,
+   "observation_url": "https://network.satnogs.org/observations/14635901/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-07-29T23:21:50Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/29/23/14635901/data_14635901_2026-07-29T23-21-50_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000028e3331409fd9204854d7f42f40100000600000003000200"
+  },
+  {
+   "observation_id": 14645528,
+   "observation_url": "https://network.satnogs.org/observations/14645528/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-30T21:10:46Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/30/21/14645528/data_14645528_2026-07-30T21-10-46_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000052e5320744000201010101"
+  },
+  {
+   "observation_id": 14645528,
+   "observation_url": "https://network.satnogs.org/observations/14645528/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-30T21:11:24Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/30/21/14645528/data_14645528_2026-07-30T21-11-24_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000052ea3314df89460971808042f40100000600000003000200"
+  },
+  {
+   "observation_id": 14645528,
+   "observation_url": "https://network.satnogs.org/observations/14645528/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-30T21:12:34Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/30/21/14645528/data_14645528_2026-07-30T21-12-34_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000052f43314b09e4709b7808042f40100000600000003000200"
+  },
+  {
+   "observation_id": 14645528,
+   "observation_url": "https://network.satnogs.org/observations/14645528/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-07-30T21:13:45Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/30/21/14645528/data_14645528_2026-07-30T21-13-45_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000052fd331450b34809fd808042f40100000600000003000200"
+  },
+  {
+   "observation_id": 14652999,
+   "observation_url": "https://network.satnogs.org/observations/14652999/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-07-31T23:37:49Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/31/23/14652999/data_14652999_2026-07-31T23-37-49",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000025f0320744fc0101010101"
+  },
+  {
+   "observation_id": 14652999,
+   "observation_url": "https://network.satnogs.org/observations/14652999/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-07-31T23:39:30Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/7/31/23/14652999/data_14652999_2026-07-31T23-39-30_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000025ff33146d094004a3f48142f50100000c00000003000200"
+  },
+  {
+   "observation_id": 14662256,
+   "observation_url": "https://network.satnogs.org/observations/14662256/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-01T23:00:15Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/1/23/14662256/data_14662256_2026-08-01T23-00-15_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000052f1320744fd0101010101"
+  },
+  {
+   "observation_id": 14662256,
+   "observation_url": "https://network.satnogs.org/observations/14662256/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-01T23:00:46Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/1/23/14662256/data_14662256_2026-08-01T23-00-46_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000052f63314b5e047090d3d8342f50100000c00000003000200"
+  },
+  {
+   "observation_id": 14662256,
+   "observation_url": "https://network.satnogs.org/observations/14662256/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-01T23:01:56Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/1/23/14662256/data_14662256_2026-08-01T23-01-56_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000052ff33143af54809533d8342f50100000c00000003000200"
+  },
+  {
+   "observation_id": 14662256,
+   "observation_url": "https://network.satnogs.org/observations/14662256/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-01T23:03:15Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/1/23/14662256/data_14662256_2026-08-01T23-03-15",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000053093314cb0a4a099a3d8342f50100000c00000003000200"
+  },
+  {
+   "observation_id": 14679971,
+   "observation_url": "https://network.satnogs.org/observations/14679971/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-03T21:44:59Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/3/21/14679971/data_14679971_2026-08-03T21-44-59",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000acf5320744fa0101010101"
+  },
+  {
+   "observation_id": 14679971,
+   "observation_url": "https://network.satnogs.org/observations/14679971/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-03T21:45:59Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/3/21/14679971/data_14679971_2026-08-03T21-45-59_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000acfe3314f5205a1380ce8542f50100000c00000003000200"
+  },
+  {
+   "observation_id": 14679971,
+   "observation_url": "https://network.satnogs.org/observations/14679971/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-03T21:47:09Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/3/21/14679971/data_14679971_2026-08-03T21-47-09_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000ad083314aa355b13c6ce8542f50100000c00000003000200"
+  },
+  {
+   "observation_id": 14679971,
+   "observation_url": "https://network.satnogs.org/observations/14679971/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-03T21:48:20Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/3/21/14679971/data_14679971_2026-08-03T21-48-20_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000ad113314134a5c130dcf8542f50100000c00000003000200"
+  },
+  {
+   "observation_id": 14688593,
+   "observation_url": "https://network.satnogs.org/observations/14688593/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-04T21:08:19Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/4/21/14688593/data_14688593_2026-08-04T21-08-19_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000da00320744fa0101010101"
+  },
+  {
+   "observation_id": 14688593,
+   "observation_url": "https://network.satnogs.org/observations/14688593/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-04T21:08:21Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/4/21/14688593/data_14688593_2026-08-04T21-08-21_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000da0133141a1363182d178742f50100000c00000003000200"
+  },
+  {
+   "observation_id": 14688593,
+   "observation_url": "https://network.satnogs.org/observations/14688593/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-04T21:09:32Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/4/21/14688593/data_14688593_2026-08-04T21-09-32_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000da0a3314b727641873178742f50100000c00000003000200"
+  },
+  {
+   "observation_id": 14688593,
+   "observation_url": "https://network.satnogs.org/observations/14688593/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-04T21:10:50Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/4/21/14688593/data_14688593_2026-08-04T21-10-50",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000da143314713c6518ba178742f50100000c00000003000200"
+  },
+  {
+   "observation_id": 14688647,
+   "observation_url": "https://network.satnogs.org/observations/14688647/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-04T22:40:06Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/4/22/14688647/data_14688647_2026-08-04T22-40-06_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000dcf2320744fc0101010101"
+  },
+  {
+   "observation_id": 14688647,
+   "observation_url": "https://network.satnogs.org/observations/14688647/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-04T22:40:09Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/4/22/14688647/data_14688647_2026-08-04T22-40-09_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000dcf333140471b718b02c8742f50100000c00000003000200"
+  },
+  {
+   "observation_id": 14688647,
+   "observation_url": "https://network.satnogs.org/observations/14688647/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-04T22:41:20Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/4/22/14688647/data_14688647_2026-08-04T22-41-20_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000dcfc3314758ab818f72c8742f50100000c00000003000200"
+  },
+  {
+   "observation_id": 14688647,
+   "observation_url": "https://network.satnogs.org/observations/14688647/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-04T22:42:32Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/4/22/14688647/data_14688647_2026-08-04T22-42-32_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000dd06331484a3b9183f2d8742f50100000c00000003000200"
+  },
+  {
+   "observation_id": 14706671,
+   "observation_url": "https://network.satnogs.org/observations/14706671/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-06T22:57:08Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/6/22/14706671/data_14706671_2026-08-06T22-57-08_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000053c1320744fa0101010101"
+  },
+  {
+   "observation_id": 14706671,
+   "observation_url": "https://network.satnogs.org/observations/14706671/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-06T22:57:25Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/6/22/14706671/data_14706671_2026-08-06T22-57-25_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000053c43314cc915e09b6d38942f60100000600000003000200"
+  },
+  {
+   "observation_id": 14706671,
+   "observation_url": "https://network.satnogs.org/observations/14706671/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-06T22:58:35Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/6/22/14706671/data_14706671_2026-08-06T22-58-35_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000053cd3314c9a65f09fcd38942f60100000600000003000200"
+  },
+  {
+   "observation_id": 14724098,
+   "observation_url": "https://network.satnogs.org/observations/14724098/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-08T21:41:17Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/8/21/14724098/data_14724098_2026-08-08T21-41-17",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700004df4320744fa0101010101"
+  },
+  {
+   "observation_id": 14724098,
+   "observation_url": "https://network.satnogs.org/observations/14724098/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-08T21:44:00Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/8/21/14724098/data_14724098_2026-08-08T21-44-00_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700004e0c3314a607bb087b658c42f70100000c00000003000200"
+  },
+  {
+   "observation_id": 14724098,
+   "observation_url": "https://network.satnogs.org/observations/14724098/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-08T21:45:10Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/8/21/14724098/data_14724098_2026-08-08T21-45-10_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700004e153314ee1cbc08c3658c42f70100000c00000003000200"
+  },
+  {
+   "observation_id": 14724111,
+   "observation_url": "https://network.satnogs.org/observations/14724111/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-09T08:14:16Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/9/8/14724111/data_14724111_2026-08-09T08-14-16",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700006249345c0000000000000000000000000000000000000000000000001900050503ab270d00ab27000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14724111,
+   "observation_url": "https://network.satnogs.org/observations/14724111/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-09T08:15:05Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/9/8/14724111/data_14724111_2026-08-09T08-15-05_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000625133143c18ff0a64f98c42f70100000c00000003000200"
+  },
+  {
+   "observation_id": 14724111,
+   "observation_url": "https://network.satnogs.org/observations/14724111/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-09T08:16:15Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/9/8/14724111/data_14724111_2026-08-09T08-16-15_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000625a3314e12c000baaf98c42f70100000c00000003000200"
+  },
+  {
+   "observation_id": 14724111,
+   "observation_url": "https://network.satnogs.org/observations/14724111/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-09T08:17:26Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/9/8/14724111/data_14724111_2026-08-09T08-17-26_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000626433145b41010bf0f98c42f70100000c00000003000200"
+  },
+  {
+   "observation_id": 14742355,
+   "observation_url": "https://network.satnogs.org/observations/14742355/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-11T08:31:08Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/11/8/14742355/data_14742355_2026-08-11T08-31-08",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000bf49320744f50101010101"
+  },
+  {
+   "observation_id": 14742355,
+   "observation_url": "https://network.satnogs.org/observations/14742355/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-11T08:31:31Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/11/8/14742355/data_14742355_2026-08-11T08-31-31",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000bf4c33142c52651531a08f42f70100000c00000003000200"
+  },
+  {
+   "observation_id": 14742355,
+   "observation_url": "https://network.satnogs.org/observations/14742355/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-11T08:33:44Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/11/8/14742355/data_14742355_2026-08-11T08-33-44_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000bf5f3314a67b6715bea08f42f70100000c00000003000200"
+  },
+  {
+   "observation_id": 14760344,
+   "observation_url": "https://network.satnogs.org/observations/14760344/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-12T20:43:37Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/12/20/14760344/data_14760344_2026-08-12T20-43-37",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700001ecc320744fd0101010101"
+  },
+  {
+   "observation_id": 14760344,
+   "observation_url": "https://network.satnogs.org/observations/14760344/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-12T20:44:51Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/12/20/14760344/data_14760344_2026-08-12T20-44-51_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700001ed73314f8347303949d9142f80100000600000003000200"
+  },
+  {
+   "observation_id": 14760329,
+   "observation_url": "https://network.satnogs.org/observations/14760329/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-13T08:48:10Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/13/8/14760329/data_14760329_2026-08-13T08-48-10_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000360e320744fe0101010101"
+  },
+  {
+   "observation_id": 14760329,
+   "observation_url": "https://network.satnogs.org/observations/14760329/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-13T08:50:04Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/13/8/14760329/data_14760329_2026-08-13T08-50-04_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000361e331442cd0d068c479242f80100000600000003000200"
+  },
+  {
+   "observation_id": 14760329,
+   "observation_url": "https://network.satnogs.org/observations/14760329/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-13T08:51:14Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/13/8/14760329/data_14760329_2026-08-13T08-51-14_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000362833140be20e06d3479242f80100000600000003000200"
+  },
+  {
+   "observation_id": 14769298,
+   "observation_url": "https://network.satnogs.org/observations/14769298/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-13T21:38:01Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/13/21/14769298/data_14769298_2026-08-13T21-38-01",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700004ec3345c0000000000000000000000000000000000000000000000001900070703518707005187000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14769298,
+   "observation_url": "https://network.satnogs.org/observations/14769298/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-13T21:38:49Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/13/21/14769298/data_14769298_2026-08-13T21-38-49_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700004ecb33149766d008b8fb9242f80100000600000003000200"
+  },
+  {
+   "observation_id": 14769298,
+   "observation_url": "https://network.satnogs.org/observations/14769298/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-13T21:40:00Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/13/21/14769298/data_14769298_2026-08-13T21-40-00_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700004ed43314747cd108fffb9242f80100000600000003000200"
+  },
+  {
+   "observation_id": 14769298,
+   "observation_url": "https://network.satnogs.org/observations/14769298/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-13T21:41:11Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/13/21/14769298/data_14769298_2026-08-13T21-41-11_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700004ede33142e91d20846fc9242f80100000600000003000200"
+  },
+  {
+   "observation_id": 14777464,
+   "observation_url": "https://network.satnogs.org/observations/14777464/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-14T21:00:41Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/14/20/14777464/data_14777464_2026-08-14T21-00-41_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700001be2320744f90101010101"
+  },
+  {
+   "observation_id": 14777464,
+   "observation_url": "https://network.satnogs.org/observations/14777464/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-14T21:01:15Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/14/20/14777464/data_14777464_2026-08-14T21-01-15_g1",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700001be7331494f31e0368449442f90100000c00000003000200"
+  },
+  {
+   "observation_id": 14777464,
+   "observation_url": "https://network.satnogs.org/observations/14777464/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-14T21:02:26Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/14/20/14777464/data_14777464_2026-08-14T21-02-26_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700001bf0331429092003af449442f90100000c00000003000200"
+  },
+  {
+   "observation_id": 14777475,
+   "observation_url": "https://network.satnogs.org/observations/14777475/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-15T07:33:45Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/15/7/14777475/data_14777475_2026-08-15T07-33-45_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700003032320744f70101010101"
+  },
+  {
+   "observation_id": 14777475,
+   "observation_url": "https://network.satnogs.org/observations/14777475/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-15T07:34:46Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/15/7/14777475/data_14777475_2026-08-15T07-34-46_g1",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000303b3314ff386505e1d89442f90100000c00000003000200"
+  },
+  {
+   "observation_id": 14786515,
+   "observation_url": "https://network.satnogs.org/observations/14786515/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-15T21:55:00Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/15/21/14786515/data_14786515_2026-08-15T21-55-00",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700004bd535a9751bed1a0112d0400800070000000000260001000000010002000300030003000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011150000eb1407000505a6ff00fff20000000000000000000000b90100000a000a000a0009000000000001030100000002020404000000000000000000000600000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14786515,
+   "observation_url": "https://network.satnogs.org/observations/14786515/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-15T21:55:35Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/15/21/14786515/data_14786515_2026-08-15T21-55-35_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700004bdb3314db6d7c08a0a29542f90100000c00000003000200"
+  },
+  {
+   "observation_id": 14786515,
+   "observation_url": "https://network.satnogs.org/observations/14786515/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-15T21:56:46Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/15/21/14786515/data_14786515_2026-08-15T21-56-46_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700004be53314f4827d08e6a29542f90100000c00000003000200"
+  },
+  {
+   "observation_id": 14794132,
+   "observation_url": "https://network.satnogs.org/observations/14794132/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-17T07:49:46Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/17/7/14794132/data_14794132_2026-08-17T07-49-46_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700008d28373a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14794132,
+   "observation_url": "https://network.satnogs.org/observations/14794132/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-17T07:51:11Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/17/7/14794132/data_14794132_2026-08-17T07-51-11_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700008d343314088ecb0fb57f9742f90100000c00000003000200"
+  },
+  {
+   "observation_id": 14800895,
+   "observation_url": "https://network.satnogs.org/observations/14800895/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-17T20:39:23Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/17/20/14800895/data_14800895_2026-08-17T20-39-23_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000a5db320744fd0101010101"
+  },
+  {
+   "observation_id": 14800895,
+   "observation_url": "https://network.satnogs.org/observations/14800895/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-17T20:40:06Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/17/20/14800895/data_14800895_2026-08-17T20-40-06_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000a5e13314a94f8e12ea339842f90100000c00000003000200"
+  },
+  {
+   "observation_id": 14808584,
+   "observation_url": "https://network.satnogs.org/observations/14808584/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-18T21:33:28Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/18/21/14808584/data_14808584_2026-08-18T21-33-28_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000d5cd320744fa0101010101"
+  },
+  {
+   "observation_id": 14808584,
+   "observation_url": "https://network.satnogs.org/observations/14808584/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-18T21:33:38Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/18/21/14808584/data_14808584_2026-08-18T21-33-38",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000d5ce3314e1ebea17ec919942f90100000c00000003000200"
+  },
+  {
+   "observation_id": 14808584,
+   "observation_url": "https://network.satnogs.org/observations/14808584/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-18T21:34:40Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/18/21/14808584/data_14808584_2026-08-18T21-34-40_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000d5d733143700ec1732929942f90100000c00000003000200"
+  },
+  {
+   "observation_id": 14808597,
+   "observation_url": "https://network.satnogs.org/observations/14808597/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-19T08:06:11Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/19/8/14808597/data_14808597_2026-08-19T08-06-11",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000003ef320744fa0101010101"
+  },
+  {
+   "observation_id": 14808597,
+   "observation_url": "https://network.satnogs.org/observations/14808597/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-19T08:06:21Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/19/8/14808597/data_14808597_2026-08-19T08-06-21_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000003f2331483ad70003d269a42fa0100000600000003000200"
+  },
+  {
+   "observation_id": 14808597,
+   "observation_url": "https://network.satnogs.org/observations/14808597/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-19T08:07:39Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/19/8/14808597/data_14808597_2026-08-19T08-07-39",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000003fb331421c2710083269a42fa0100000600000003000200"
+  },
+  {
+   "observation_id": 14816999,
+   "observation_url": "https://network.satnogs.org/observations/14816999/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-20T09:04:04Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/20/9/14816999/data_14816999_2026-08-20T09-04-04_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700003402373a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14816999,
+   "observation_url": "https://network.satnogs.org/observations/14816999/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-20T09:04:26Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/20/9/14816999/data_14816999_2026-08-20T09-04-26",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000034043314726ed10550859b42fa0100000600000003000200"
+  },
+  {
+   "observation_id": 14816999,
+   "observation_url": "https://network.satnogs.org/observations/14816999/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-20T09:05:28Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/20/9/14816999/data_14816999_2026-08-20T09-05-28_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000340d33143583d20596859b42fa0100000600000003000200"
+  },
+  {
+   "observation_id": 14841779,
+   "observation_url": "https://network.satnogs.org/observations/14841779/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-23T08:39:24Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/23/8/14841779/data_14841779_2026-08-23T08-39-24_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700005e0d320744f60101010101"
+  },
+  {
+   "observation_id": 14841779,
+   "observation_url": "https://network.satnogs.org/observations/14841779/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-23T08:40:23Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/23/8/14841779/data_14841779_2026-08-23T08-40-23_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700005e15331410db850a2d749f42fb0100000c00000003000200"
+  },
+  {
+   "observation_id": 14841779,
+   "observation_url": "https://network.satnogs.org/observations/14841779/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-23T08:41:33Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/23/8/14841779/data_14841779_2026-08-23T08-41-33_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700005e1f331427ef860a73749f42fb0100000c00000003000200"
+  },
+  {
+   "observation_id": 14841779,
+   "observation_url": "https://network.satnogs.org/observations/14841779/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-23T08:42:43Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/23/8/14841779/data_14841779_2026-08-23T08-42-43_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700005e2933144503880ab9749f42fb0100000c00000003000200"
+  },
+  {
+   "observation_id": 14850812,
+   "observation_url": "https://network.satnogs.org/observations/14850812/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-23T23:01:00Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/23/23/14850812/data_14850812_2026-08-23T23-01-00_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000079b5320744fc0101010101"
+  },
+  {
+   "observation_id": 14850812,
+   "observation_url": "https://network.satnogs.org/observations/14850812/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-23T23:01:10Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/23/23/14850812/data_14850812_2026-08-23T23-01-10",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000079b63314aef09c0de23da042fb0100000c00000003000200"
+  },
+  {
+   "observation_id": 14850812,
+   "observation_url": "https://network.satnogs.org/observations/14850812/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-23T23:02:13Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/23/23/14850812/data_14850812_2026-08-23T23-02-13_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000079bf33144f059e0d283ea042fb0100000c00000003000200"
+  },
+  {
+   "observation_id": 14860445,
+   "observation_url": "https://network.satnogs.org/observations/14860445/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-24T20:51:33Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/24/20/14860445/data_14860445_2026-08-24T20-51-33_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000a3c6320744fd0101010101"
+  },
+  {
+   "observation_id": 14860445,
+   "observation_url": "https://network.satnogs.org/observations/14860445/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-24T20:52:33Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/24/20/14860445/data_14860445_2026-08-24T20-52-33_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000a3ce3314d46d52124271a142fb0100000c00000003000200"
+  },
+  {
+   "observation_id": 14860445,
+   "observation_url": "https://network.satnogs.org/observations/14860445/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-24T20:53:44Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/24/20/14860445/data_14860445_2026-08-24T20-53-44_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000a3d83314a98353128971a142fb0100000c00000003000200"
+  },
+  {
+   "observation_id": 14860451,
+   "observation_url": "https://network.satnogs.org/observations/14860451/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-25T07:25:46Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/25/7/14860451/data_14860451_2026-08-25T07-25-46_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000b822373a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14867502,
+   "observation_url": "https://network.satnogs.org/observations/14867502/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-25T21:45:21Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/25/21/14867502/data_14867502_2026-08-25T21-45-21_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000d3bc320744fb0101010101"
+  },
+  {
+   "observation_id": 14867502,
+   "observation_url": "https://network.satnogs.org/observations/14867502/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-25T21:45:26Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/25/21/14867502/data_14867502_2026-08-25T21-45-26_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000d3bd3314d08fae1725cfa242fb0100000c00000003000200"
+  },
+  {
+   "observation_id": 14867502,
+   "observation_url": "https://network.satnogs.org/observations/14867502/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-25T21:46:37Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/25/21/14867502/data_14867502_2026-08-25T21-46-37_g1",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000d3c733143da5af176ccfa242fb0100000c00000003000200"
+  },
+  {
+   "observation_id": 14867502,
+   "observation_url": "https://network.satnogs.org/observations/14867502/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-25T21:47:48Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/25/21/14867502/data_14867502_2026-08-25T21-47-48_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000d3d033147cb9b017b3cfa242fb0100000c00000003000200"
+  },
+  {
+   "observation_id": 14867502,
+   "observation_url": "https://network.satnogs.org/observations/14867502/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-25T21:48:58Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/25/21/14867502/data_14867502_2026-08-25T21-48-58_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000d3da33144eceb117f9cfa242fb0100000c00000003000200"
+  },
+  {
+   "observation_id": 14867513,
+   "observation_url": "https://network.satnogs.org/observations/14867513/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-26T08:17:47Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/26/8/14867513/data_14867513_2026-08-26T08-17-47",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000001cf320744f70101010101"
+  },
+  {
+   "observation_id": 14867513,
+   "observation_url": "https://network.satnogs.org/observations/14867513/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-26T08:19:18Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/26/8/14867513/data_14867513_2026-08-26T08-19-18_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000001dd3314863a3500b463a342fc0100000600000003000200"
+  },
+  {
+   "observation_id": 14867513,
+   "observation_url": "https://network.satnogs.org/observations/14867513/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-26T08:20:29Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/26/8/14867513/data_14867513_2026-08-26T08-20-29_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000001e73314954e3600fa63a342fc0100000600000003000200"
+  },
+  {
+   "observation_id": 14876889,
+   "observation_url": "https://network.satnogs.org/observations/14876889/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-27T07:40:33Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/27/7/14876889/data_14876889_2026-08-27T07-40-33_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002ed4373a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14876935,
+   "observation_url": "https://network.satnogs.org/observations/14876935/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-27T09:14:56Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/27/9/14876935/data_14876935_2026-08-27T09-14-56",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000031da373a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 14876935,
+   "observation_url": "https://network.satnogs.org/observations/14876935/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-27T09:16:13Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/27/9/14876935/data_14876935_2026-08-27T09-16-13_g1",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000031e6331481f1940588c2a442fc0100000600000003000200"
+  },
+  {
+   "observation_id": 14876935,
+   "observation_url": "https://network.satnogs.org/observations/14876935/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-27T09:17:24Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/27/9/14876935/data_14876935_2026-08-27T09-17-24_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000031ef3314ea059605cfc2a442fc0100000600000003000200"
+  },
+  {
+   "observation_id": 14897516,
+   "observation_url": "https://network.satnogs.org/observations/14897516/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-28T21:23:57Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/28/21/14897516/data_14897516_2026-08-28T21-23-57",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000176a320744fd0101010101"
+  },
+  {
+   "observation_id": 14897516,
+   "observation_url": "https://network.satnogs.org/observations/14897516/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-28T21:24:32Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/28/21/14897516/data_14897516_2026-08-28T21-24-32_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000017703314952b9f02b7bea642fd0100000c00000003000200"
+  },
+  {
+   "observation_id": 14897516,
+   "observation_url": "https://network.satnogs.org/observations/14897516/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-28T21:25:43Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/28/21/14897516/data_14897516_2026-08-28T21-25-43_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000177a3314c140a002fdbea642fd0100000c00000003000200"
+  },
+  {
+   "observation_id": 14897516,
+   "observation_url": "https://network.satnogs.org/observations/14897516/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-28T21:27:01Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/28/21/14897516/data_14897516_2026-08-28T21-27-01",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000178433148e55a10245bfa642fd0100000c00000003000200"
+  },
+  {
+   "observation_id": 14897529,
+   "observation_url": "https://network.satnogs.org/observations/14897529/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-29T07:56:03Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/29/7/14897529/data_14897529_2026-08-29T07-56-03_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002bb2320744f50101010101"
+  },
+  {
+   "observation_id": 14897529,
+   "observation_url": "https://network.satnogs.org/observations/14897529/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-08-29T07:57:04Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/29/7/14897529/data_14897529_2026-08-29T07-57-04",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700002bb93314626de404ee52a742fd0100000c00000003000200"
+  },
+  {
+   "observation_id": 14902361,
+   "observation_url": "https://network.satnogs.org/observations/14902361/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-29T22:18:33Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/29/22/14902361/data_14902361_2026-08-29T22-18-33_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700004762320744fd0101010101"
+  },
+  {
+   "observation_id": 14902361,
+   "observation_url": "https://network.satnogs.org/observations/14902361/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-08-29T22:18:41Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/8/29/22/14902361/data_14902361_2026-08-29T22-18-41_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000476333143b88fc07e61ca842fd0100000c00000003000200"
+  },
+  {
+   "observation_id": 15272033,
+   "observation_url": "https://network.satnogs.org/observations/15272033/",
+   "station_id": 3344,
+   "station_name": "Jim UHF 2",
+   "time": "2026-10-23T05:10:38Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/10/23/5/15272033/data_15272033_2026-10-23T05-10-38",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000047d833140c610908e1adef420e0200000600000003000200"
+  },
+  {
+   "observation_id": 15272033,
+   "observation_url": "https://network.satnogs.org/observations/15272033/",
+   "station_id": 3344,
+   "station_name": "Jim UHF 2",
+   "time": "2026-10-23T05:11:49Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/10/23/5/15272033/data_15272033_2026-10-23T05-11-49",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000047e2331425760a0828aeef420e0200000600000003000200"
+  },
+  {
+   "observation_id": 15330481,
+   "observation_url": "https://network.satnogs.org/observations/15330481/",
+   "station_id": 4451,
+   "station_name": "(\u00af`\u00b7._.\u00b7(\u00af`\u00b7._.\u00b7 I LOVE BALI \u00b7._.\u00b7\u00b4\u00af)\u00b7._.\u00b7\u00b4\u00af)",
+   "time": "2026-10-31T15:34:59Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/10/31/15/15330481/data_15330481_2026-10-31T15-34-59",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000029e435a932013301340195401d0007001c000000260001000000010002000500000001000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011150000970a08000505acff00fffd0000000000000000000000c80100000d000e000d000c000000000001030100000002020404000000000000000000000a00000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 15330481,
+   "observation_url": "https://network.satnogs.org/observations/15330481/",
+   "station_id": 4451,
+   "station_name": "(\u00af`\u00b7._.\u00b7(\u00af`\u00b7._.\u00b7 I LOVE BALI \u00b7._.\u00b7\u00b4\u00af)\u00b7._.\u00b7\u00b4\u00af)",
+   "time": "2026-10-31T15:35:38Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/10/31/15/15330481/data_15330481_2026-10-31T15-35-38_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000029ea33142262b0044cccfa42130200000c00000003000200"
+  },
+  {
+   "observation_id": 15330481,
+   "observation_url": "https://network.satnogs.org/observations/15330481/",
+   "station_id": 4451,
+   "station_name": "(\u00af`\u00b7._.\u00b7(\u00af`\u00b7._.\u00b7 I LOVE BALI \u00b7._.\u00b7\u00b4\u00af)\u00b7._.\u00b7\u00b4\u00af)",
+   "time": "2026-10-31T15:36:51Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/10/31/15/15330481/data_15330481_2026-10-31T15-36-51_0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000029f43314d176b10492ccfa42130200000c00000003000200"
+  },
+  {
+   "observation_id": 15338747,
+   "observation_url": "https://network.satnogs.org/observations/15338747/",
+   "station_id": 4451,
+   "station_name": "(\u00af`\u00b7._.\u00b7(\u00af`\u00b7._.\u00b7 I LOVE BALI \u00b7._.\u00b7\u00b4\u00af)\u00b7._.\u00b7\u00b4\u00af)",
+   "time": "2026-11-02T04:04:12Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/2/4/15338747/data_15338747_2026-11-02T04-04-12",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000702a3314b7508c0c36cdfc42130200000c00000003000200"
+  },
+  {
+   "observation_id": 15338747,
+   "observation_url": "https://network.satnogs.org/observations/15338747/",
+   "station_id": 4451,
+   "station_name": "(\u00af`\u00b7._.\u00b7(\u00af`\u00b7._.\u00b7 I LOVE BALI \u00b7._.\u00b7\u00b4\u00af)\u00b7._.\u00b7\u00b4\u00af)",
+   "time": "2026-11-02T04:05:22Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/2/4/15338747/data_15338747_2026-11-02T04-05-22",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700007034331485668d0c7dcdfc42130200000c00000003000200"
+  },
+  {
+   "observation_id": 15374657,
+   "observation_url": "https://network.satnogs.org/observations/15374657/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-06T23:44:27Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/6/23/15374657/data_15374657_2026-11-06T23-44-27_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000093533146b3c0701d1270343150200000c00000003000200"
+  },
+  {
+   "observation_id": 15374657,
+   "observation_url": "https://network.satnogs.org/observations/15374657/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-06T23:45:38Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/6/23/15374657/data_15374657_2026-11-06T23-45-38_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000093f33149851080118280343150200000c00000003000200"
+  },
+  {
+   "observation_id": 15374184,
+   "observation_url": "https://network.satnogs.org/observations/15374184/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-07T08:43:06Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/7/8/15374184/data_15374184_2026-11-07T08-43-06_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700001a7f320744fe0101010101"
+  },
+  {
+   "observation_id": 15374184,
+   "observation_url": "https://network.satnogs.org/observations/15374184/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-07T08:46:01Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/7/8/15374184/data_15374184_2026-11-07T08-46-01_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700001a9733140d16f902bfa60343150200000c00000003000200"
+  },
+  {
+   "observation_id": 15390717,
+   "observation_url": "https://network.satnogs.org/observations/15390717/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-09T08:55:49Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/9/8/15390717/data_15390717_2026-11-09T08-55-49",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000775c33147bf9590dff4b0643150200000c00000003000200"
+  },
+  {
+   "observation_id": 15390717,
+   "observation_url": "https://network.satnogs.org/observations/15390717/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-09T08:57:00Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/9/8/15390717/data_15390717_2026-11-09T08-57-00",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000776633141a0e5b0d464c0643150200000c00000003000200"
+  },
+  {
+   "observation_id": 15390717,
+   "observation_url": "https://network.satnogs.org/observations/15390717/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-09T08:58:05Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/9/8/15390717/data_15390717_2026-11-09T08-58-05_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700007770331491225c0d8c4c0643150200000c00000003000200"
+  },
+  {
+   "observation_id": 15390717,
+   "observation_url": "https://network.satnogs.org/observations/15390717/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-09T08:59:21Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/9/8/15390717/data_15390717_2026-11-09T08-59-21",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700007779331482375d0dd34c0643150200000c00000003000200"
+  },
+  {
+   "observation_id": 15404034,
+   "observation_url": "https://network.satnogs.org/observations/15404034/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-10T22:36:57Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/10/22/15404034/data_15404034_2026-11-10T22-36-57",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000bffd320744fe0101010101"
+  },
+  {
+   "observation_id": 15404034,
+   "observation_url": "https://network.satnogs.org/observations/15404034/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-10T22:37:08Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/10/22/15404034/data_15404034_2026-11-10T22-37-08_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000c0003314fafc7815ff5d0843150200000c00000003000200"
+  },
+  {
+   "observation_id": 15404034,
+   "observation_url": "https://network.satnogs.org/observations/15404034/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-10T22:38:24Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/10/22/15404034/data_15404034_2026-11-10T22-38-24",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000c0093314c9127a15465e0843150200000c00000003000200"
+  },
+  {
+   "observation_id": 15414333,
+   "observation_url": "https://network.satnogs.org/observations/15414333/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-11T23:29:28Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/11/23/15414333/data_15414333_2026-11-11T23-29-28",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000009ad373a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 15414333,
+   "observation_url": "https://network.satnogs.org/observations/15414333/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-11T23:29:37Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/11/23/15414333/data_15414333_2026-11-11T23-29-37_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000009af3314e51d1501cabb0943160200000600000003000200"
+  },
+  {
+   "observation_id": 15419466,
+   "observation_url": "https://network.satnogs.org/observations/15419466/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-12T21:16:52Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/12/21/15419466/data_15419466_2026-11-12T21-16-52",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000033a8320744000201010101"
+  },
+  {
+   "observation_id": 15419466,
+   "observation_url": "https://network.satnogs.org/observations/15419466/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-12T21:17:28Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/12/21/15419466/data_15419466_2026-11-12T21-17-28",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000033ad33148865c7054aee0a43160200000600000003000200"
+  },
+  {
+   "observation_id": 15419466,
+   "observation_url": "https://network.satnogs.org/observations/15419466/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-12T21:18:33Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/12/21/15419466/data_15419466_2026-11-12T21-18-33_g1",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000033b733142c7ac80590ee0a43160200000600000003000200"
+  },
+  {
+   "observation_id": 15430290,
+   "observation_url": "https://network.satnogs.org/observations/15430290/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-13T22:07:36Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/13/22/15430290/data_15430290_2026-11-13T22-07-36",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000003f9320744020201010101"
+  },
+  {
+   "observation_id": 15430290,
+   "observation_url": "https://network.satnogs.org/observations/15430290/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-13T22:08:57Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/13/22/15430290/data_15430290_2026-11-13T22-08-57",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000004043314a5de7200d84b0c43170200000c00000003000200"
+  },
+  {
+   "observation_id": 15430481,
+   "observation_url": "https://network.satnogs.org/observations/15430481/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-13T23:41:23Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/13/23/15430481/data_15430481_2026-11-13T23-41-23",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000006fb320744000201010101"
+  },
+  {
+   "observation_id": 15450596,
+   "observation_url": "https://network.satnogs.org/observations/15450596/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-16T08:53:53Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/16/8/15450596/data_15450596_2026-11-16T08-53-53",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000752c3314996a1b0dfb850f43170200000c00000003000200"
+  },
+  {
+   "observation_id": 15450596,
+   "observation_url": "https://network.satnogs.org/observations/15450596/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-16T08:55:04Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/16/8/15450596/data_15450596_2026-11-16T08-55-04",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000075363314127f1c0d41860f43170200000c00000003000200"
+  },
+  {
+   "observation_id": 15450596,
+   "observation_url": "https://network.satnogs.org/observations/15450596/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-16T08:56:08Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/16/8/15450596/data_15450596_2026-11-16T08-56-08_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000075403314cf961d0d88860f43170200000c00000003000200"
+  },
+  {
+   "observation_id": 15456291,
+   "observation_url": "https://network.satnogs.org/observations/15456291/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-17T08:13:55Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/17/8/15456291/data_15456291_2026-11-17T08-13-55",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000a21d320744fd0101010101"
+  },
+  {
+   "observation_id": 15456291,
+   "observation_url": "https://network.satnogs.org/observations/15456291/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-17T08:14:38Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/17/8/15456291/data_15456291_2026-11-17T08-14-38",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000a22333144917231245ce1043170200000c00000003000200"
+  },
+  {
+   "observation_id": 15456407,
+   "observation_url": "https://network.satnogs.org/observations/15456407/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-17T09:47:37Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/17/9/15456407/data_15456407_2026-11-17T09-47-37_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000a521320744000201010101"
+  },
+  {
+   "observation_id": 15456407,
+   "observation_url": "https://network.satnogs.org/observations/15456407/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-17T09:48:49Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/17/9/15456407/data_15456407_2026-11-17T09-48-49",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000a52a3314f7ab791257e41043170200000c00000003000200"
+  },
+  {
+   "observation_id": 15456407,
+   "observation_url": "https://network.satnogs.org/observations/15456407/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-17T09:50:00Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/17/9/15456407/data_15456407_2026-11-17T09-50-00",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000a5333314dec07a129fe41043170200000c00000003000200"
+  },
+  {
+   "observation_id": 15456407,
+   "observation_url": "https://network.satnogs.org/observations/15456407/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-17T09:51:03Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/17/9/15456407/data_15456407_2026-11-17T09-51-03_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000a53d33140dd67b12e5e41043170200000c00000003000200"
+  },
+  {
+   "observation_id": 15469292,
+   "observation_url": "https://network.satnogs.org/observations/15469292/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-18T09:08:43Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/18/9/15469292/data_15469292_2026-11-18T09-08-43",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000d21a331446998017702c1243170200000c00000003000200"
+  },
+  {
+   "observation_id": 15469292,
+   "observation_url": "https://network.satnogs.org/observations/15469292/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-18T09:09:54Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/18/9/15469292/data_15469292_2026-11-18T09-09-54",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000d224331470ae8117b72c1243170200000c00000003000200"
+  },
+  {
+   "observation_id": 15475488,
+   "observation_url": "https://network.satnogs.org/observations/15475488/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-19T09:59:56Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/19/9/15475488/data_15475488_2026-11-19T09-59-56",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700001bc9320744000201010101"
+  },
+  {
+   "observation_id": 15475488,
+   "observation_url": "https://network.satnogs.org/observations/15475488/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-19T10:01:14Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/19/9/15475488/data_15475488_2026-11-19T10-01-14",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700001bd4331470b41c033d8a1343180200000600000003000200"
+  },
+  {
+   "observation_id": 15475488,
+   "observation_url": "https://network.satnogs.org/observations/15475488/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-19T10:02:18Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/19/9/15475488/data_15475488_2026-11-19T10-02-18_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700001bdd331426c91d03838a1343180200000600000003000200"
+  },
+  {
+   "observation_id": 15488180,
+   "observation_url": "https://network.satnogs.org/observations/15488180/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-20T09:20:10Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/20/9/15488180/data_15488180_2026-11-20T09-20-10_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000048bc320744fe0101010101"
+  },
+  {
+   "observation_id": 15488180,
+   "observation_url": "https://network.satnogs.org/observations/15488180/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-20T09:20:56Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/20/9/15488180/data_15488180_2026-11-20T09-20-56_0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000048c13314866c230848d21443180200000600000003000200"
+  },
+  {
+   "observation_id": 15488180,
+   "observation_url": "https://network.satnogs.org/observations/15488180/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-20T09:22:07Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/20/9/15488180/data_15488180_2026-11-20T09-22-07",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000048cb3314dc8024088fd21443180200000600000003000200"
+  },
+  {
+   "observation_id": 15492440,
+   "observation_url": "https://network.satnogs.org/observations/15492440/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-21T08:37:13Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/21/8/15492440/data_15492440_2026-11-21T08-37-13_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000015fe36bed500fd00d500e6408303a0042f0404001b0002000200000000000200040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011150000bca70000050500000000fa0000000000000000000000e00101000c000c000a000a000000000007030200000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 15492440,
+   "observation_url": "https://network.satnogs.org/observations/15492440/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-21T08:37:41Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/21/8/15492440/data_15492440_2026-11-21T08-37-41_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000016023314a40f7602a9191643190200000c00000003000200"
+  },
+  {
+   "observation_id": 15492440,
+   "observation_url": "https://network.satnogs.org/observations/15492440/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-21T08:38:58Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/21/8/15492440/data_15492440_2026-11-21T08-38-58",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000160c3314df237702ef191643190200000c00000003000200"
+  },
+  {
+   "observation_id": 15492665,
+   "observation_url": "https://network.satnogs.org/observations/15492665/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-21T10:11:39Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/21/10/15492665/data_15492665_2026-11-21T10-11-39",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700001905320744fb0101010101"
+  },
+  {
+   "observation_id": 15492665,
+   "observation_url": "https://network.satnogs.org/observations/15492665/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-21T10:12:02Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/21/10/15492665/data_15492665_2026-11-21T10-12-02",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000019083314c6b0cc02bf2f1643190200000c00000003000200"
+  },
+  {
+   "observation_id": 15492665,
+   "observation_url": "https://network.satnogs.org/observations/15492665/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-21T10:14:24Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/21/10/15492665/data_15492665_2026-11-21T10-14-24",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000191b331447e0ce024e301643190200000c00000003000200"
+  },
+  {
+   "observation_id": 15499148,
+   "observation_url": "https://network.satnogs.org/observations/15499148/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-22T09:31:26Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/22/9/15499148/data_15499148_2026-11-22T09-31-26",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000045f3320744010201010101"
+  },
+  {
+   "observation_id": 15502527,
+   "observation_url": "https://network.satnogs.org/observations/15502527/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-22T22:15:04Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/22/22/15502527/data_15502527_2026-11-22T22-15-04",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700005e74320744010201010101"
+  },
+  {
+   "observation_id": 15502527,
+   "observation_url": "https://network.satnogs.org/observations/15502527/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-22T22:16:02Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/22/22/15502527/data_15502527_2026-11-22T22-16-02",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700005e7c3314fb11920aed2a1843190200000c00000003000200"
+  },
+  {
+   "observation_id": 15505064,
+   "observation_url": "https://network.satnogs.org/observations/15505064/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-23T10:25:20Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/23/10/15505064/data_15505064_2026-11-23T10-25-20",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000075e6320744fe0101010101"
+  },
+  {
+   "observation_id": 15507732,
+   "observation_url": "https://network.satnogs.org/observations/15507732/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-23T23:08:27Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/23/23/15507732/data_15507732_2026-11-23T23-08-27",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700008e68320744ff0101010101"
+  },
+  {
+   "observation_id": 15507732,
+   "observation_url": "https://network.satnogs.org/observations/15507732/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-23T23:08:28Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/23/23/15507732/data_15507732_2026-11-23T23-08-28_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700008e6933145d59ee0fbc881943190200000c00000003000200"
+  },
+  {
+   "observation_id": 15507732,
+   "observation_url": "https://network.satnogs.org/observations/15507732/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-23T23:09:38Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/23/23/15507732/data_15507732_2026-11-23T23-09-38_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700008e733314286eef0f02891943190200000c00000003000200"
+  },
+  {
+   "observation_id": 15507732,
+   "observation_url": "https://network.satnogs.org/observations/15507732/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-23T23:10:56Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/23/23/15507732/data_15507732_2026-11-23T23-10-56",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700008e7c3314ec82f00f48891943190200000c00000003000200"
+  },
+  {
+   "observation_id": 15514334,
+   "observation_url": "https://network.satnogs.org/observations/15514334/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-25T00:01:17Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/24/23/15514334/data_15514334_2026-11-25T00-01-17",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000be59320744ff0101010101"
+  },
+  {
+   "observation_id": 15514334,
+   "observation_url": "https://network.satnogs.org/observations/15514334/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-25T00:02:12Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/24/23/15514334/data_15514334_2026-11-25T00-02-12_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000be623314adaf4b15d1e61a43190200000c00000003000200"
+  },
+  {
+   "observation_id": 15521553,
+   "observation_url": "https://network.satnogs.org/observations/15521553/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-25T23:19:23Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/25/23/15521553/data_15521553_2026-11-25T23-19-23_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000050d320744ff0101010101"
+  },
+  {
+   "observation_id": 15521553,
+   "observation_url": "https://network.satnogs.org/observations/15521553/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-25T23:20:19Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/25/23/15521553/data_15521553_2026-11-25T23-20-19",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000005143314691c9100772e1c431a0200000600000003000200"
+  },
+  {
+   "observation_id": 15521553,
+   "observation_url": "https://network.satnogs.org/observations/15521553/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-25T23:21:22Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/25/23/15521553/data_15521553_2026-11-25T23-21-22_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000051d33143b319200be2e1c431a0200000600000003000200"
+  },
+  {
+   "observation_id": 15521553,
+   "observation_url": "https://network.satnogs.org/observations/15521553/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-25T23:22:40Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/25/23/15521553/data_15521553_2026-11-25T23-22-40",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700000527331419469300042f1c431a0200000600000003000200"
+  },
+  {
+   "observation_id": 15525555,
+   "observation_url": "https://network.satnogs.org/observations/15525555/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-26T08:20:20Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/26/8/15525555/data_15525555_2026-11-26T08-20-20",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700001669373a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 15525555,
+   "observation_url": "https://network.satnogs.org/observations/15525555/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-26T08:20:34Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/26/8/15525555/data_15525555_2026-11-26T08-20-34",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000166b3314c5cf810216ad1c431a0200000600000003000200"
+  },
+  {
+   "observation_id": 15525555,
+   "observation_url": "https://network.satnogs.org/observations/15525555/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-26T08:21:38Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/26/8/15525555/data_15525555_2026-11-26T08-21-38_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700001674331428e582025cad1c431a0200000600000003000200"
+  },
+  {
+   "observation_id": 15525555,
+   "observation_url": "https://network.satnogs.org/observations/15525555/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-26T08:22:55Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/26/8/15525555/data_15525555_2026-11-26T08-22-55",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000167e3314a7f98302a2ad1c431a0200000600000003000200"
+  },
+  {
+   "observation_id": 15533525,
+   "observation_url": "https://network.satnogs.org/observations/15533525/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-27T21:59:23Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/27/21/15533525/data_15533525_2026-11-27T21-59-23",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700005eef373a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 15533525,
+   "observation_url": "https://network.satnogs.org/observations/15533525/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-27T22:00:47Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/27/21/15533525/data_15533525_2026-11-27T22-00-47",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700005efb3314aedb9f0acebe1e431a0200000600000003000200"
+  },
+  {
+   "observation_id": 15533525,
+   "observation_url": "https://network.satnogs.org/observations/15533525/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-27T22:01:58Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/27/21/15533525/data_15533525_2026-11-27T22-01-58",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700005f043314faf0a00a15bf1e431a0200000600000003000200"
+  },
+  {
+   "observation_id": 15533525,
+   "observation_url": "https://network.satnogs.org/observations/15533525/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-27T22:03:08Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/27/21/15533525/data_15533525_2026-11-27T22-03-08",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700005f0e33147605a20a5cbf1e431a0200000600000003000200"
+  },
+  {
+   "observation_id": 15538477,
+   "observation_url": "https://network.satnogs.org/observations/15538477/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-28T08:31:44Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/28/8/15538477/data_15538477_2026-11-28T08-31-44",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000013a2320744fd0101010101"
+  },
+  {
+   "observation_id": 15538477,
+   "observation_url": "https://network.satnogs.org/observations/15538477/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-28T08:32:42Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/28/8/15538477/data_15538477_2026-11-28T08-32-42",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000013aa331491fc3202e9521f431b0200000c00000003000200"
+  },
+  {
+   "observation_id": 15538477,
+   "observation_url": "https://network.satnogs.org/observations/15538477/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-28T08:33:53Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/28/8/15538477/data_15538477_2026-11-28T08-33-53",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000013b43314d61034022e531f431b0200000c00000003000200"
+  },
+  {
+   "observation_id": 15546810,
+   "observation_url": "https://network.satnogs.org/observations/15546810/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-29T22:10:40Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/29/22/15546810/data_15546810_2026-11-29T22-10-40",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700005c28320744fe0101010101"
+  },
+  {
+   "observation_id": 15546810,
+   "observation_url": "https://network.satnogs.org/observations/15546810/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-11-29T22:12:55Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/29/22/15546810/data_15546810_2026-11-29T22-12-55",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700005c3a33146910510aa26421431b0200000c00000003000200"
+  },
+  {
+   "observation_id": 15557534,
+   "observation_url": "https://network.satnogs.org/observations/15557534/",
+   "station_id": 4451,
+   "station_name": "(\u00af`\u00b7._.\u00b7(\u00af`\u00b7._.\u00b7 I LOVE BALI \u00b7._.\u00b7\u00b4\u00af)\u00b7._.\u00b7\u00b4\u00af)",
+   "time": "2026-11-30T03:49:00Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/30/3/15557534/data_15557534_2026-11-30T03-49-00_g0",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000670436be8201fa01fa01d2408500ca02690310001b00020002000000000002000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111500004cce0700050500000000fc0000000000000000000000e30101000b000b000a0009000000000001040200000000000000000000000000000000000700000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "observation_id": 15557534,
+   "observation_url": "https://network.satnogs.org/observations/15557534/",
+   "station_id": 4451,
+   "station_name": "(\u00af`\u00b7._.\u00b7(\u00af`\u00b7._.\u00b7 I LOVE BALI \u00b7._.\u00b7\u00b4\u00af)\u00b7._.\u00b7\u00b4\u00af)",
+   "time": "2026-11-30T03:49:31Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/30/3/15557534/data_15557534_2026-11-30T03-49-31",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000067083314d886860b86b321431b0200000c00000003000200"
+  },
+  {
+   "observation_id": 15557534,
+   "observation_url": "https://network.satnogs.org/observations/15557534/",
+   "station_id": 4451,
+   "station_name": "(\u00af`\u00b7._.\u00b7(\u00af`\u00b7._.\u00b7 I LOVE BALI \u00b7._.\u00b7\u00b4\u00af)\u00b7._.\u00b7\u00b4\u00af)",
+   "time": "2026-11-30T03:50:38Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/30/3/15557534/data_15557534_2026-11-30T03-50-38_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000067123314a59b870bccb321431b0200000c00000003000200"
+  },
+  {
+   "observation_id": 15550641,
+   "observation_url": "https://network.satnogs.org/observations/15550641/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-30T10:16:33Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/30/10/15550641/data_15550641_2026-11-30T10-16-33",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700007374320744030201010101"
+  },
+  {
+   "observation_id": 15553401,
+   "observation_url": "https://network.satnogs.org/observations/15553401/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-30T23:02:21Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/30/23/15553401/data_15553401_2026-11-30T23-02-21",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700008c09320744000201010101"
+  },
+  {
+   "observation_id": 15553401,
+   "observation_url": "https://network.satnogs.org/observations/15553401/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-30T23:03:00Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/30/23/15553401/data_15553401_2026-11-30T23-03-00",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700008c0e33146020ab0fdcc122431b0200000c00000003000200"
+  },
+  {
+   "observation_id": 15553401,
+   "observation_url": "https://network.satnogs.org/observations/15553401/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-30T23:04:11Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/30/23/15553401/data_15553401_2026-11-30T23-04-11",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700008c1833143235ac0f23c222431b0200000c00000003000200"
+  },
+  {
+   "observation_id": 15553401,
+   "observation_url": "https://network.satnogs.org/observations/15553401/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-11-30T23:05:22Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/11/30/23/15553401/data_15553401_2026-11-30T23-05-22",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f055533700008c2133149d4aad0f6ac222431b0200000c00000003000200"
+  },
+  {
+   "observation_id": 15569411,
+   "observation_url": "https://network.satnogs.org/observations/15569411/",
+   "station_id": 4451,
+   "station_name": "(\u00af`\u00b7._.\u00b7(\u00af`\u00b7._.\u00b7 I LOVE BALI \u00b7._.\u00b7\u00b4\u00af)\u00b7._.\u00b7\u00b4\u00af)",
+   "time": "2026-12-02T15:44:10Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/2/15/15569411/data_15569411_2026-12-02T15-44-10_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000da7033147dab6f1802fe24431b0200000c00000003000200"
+  },
+  {
+   "observation_id": 15564948,
+   "observation_url": "https://network.satnogs.org/observations/15564948/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-12-02T21:40:50Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/2/21/15564948/data_15564948_2026-12-02T21-40-50",
+   "role": "pass_first",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000e5e6320744000201010101"
+  },
+  {
+   "observation_id": 15564948,
+   "observation_url": "https://network.satnogs.org/observations/15564948/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-12-02T21:42:03Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/2/21/15564948/data_15564948_2026-12-02T21-42-03",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000e5f03314b9aab819df5125431b0200000c00000003000200"
+  },
+  {
+   "observation_id": 15564948,
+   "observation_url": "https://network.satnogs.org/observations/15564948/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-12-02T21:43:06Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/2/21/15564948/data_15564948_2026-12-02T21-43-06_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000e5fa3314bbbfb919265225431b0200000c00000003000200"
+  },
+  {
+   "observation_id": 15564948,
+   "observation_url": "https://network.satnogs.org/observations/15564948/",
+   "station_id": 1710,
+   "station_name": "EU1AEM",
+   "time": "2026-12-02T21:44:17Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/2/21/15564948/data_15564948_2026-12-02T21-44-17_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f05553370000e6043314dcd4ba196d5225431b0200000c00000003000200"
+  },
+  {
+   "observation_id": 15565086,
+   "observation_url": "https://network.satnogs.org/observations/15565086/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-12-02T23:13:32Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/2/23/15565086/data_15565086_2026-12-02T23-13-32_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000002b2331401fb4c00576725431c0200000600000003000200"
+  },
+  {
+   "observation_id": 15565086,
+   "observation_url": "https://network.satnogs.org/observations/15565086/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-12-02T23:14:42Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/2/23/15565086/data_15565086_2026-12-02T23-14-42_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000002bb3314510f4e009e6725431c0200000600000003000200"
+  },
+  {
+   "observation_id": 15565086,
+   "observation_url": "https://network.satnogs.org/observations/15565086/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-12-02T23:15:53Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/2/23/15565086/data_15565086_2026-12-02T23-15-53_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000002c5331417244f00e46725431c0200000600000003000200"
+  },
+  {
+   "observation_id": 15565086,
+   "observation_url": "https://network.satnogs.org/observations/15565086/",
+   "station_id": 2029,
+   "station_name": "EU1AEM",
+   "time": "2026-12-02T23:17:03Z",
+   "payload_demod_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/2/23/15565086/data_15565086_2026-12-02T23-17-03_g0",
+   "role": "type51",
+   "frame_hex": "86a24040404060929260aaa640e103f0555337000002cf3314fe3850002b6825431c0200000600000003000200"
+  }
+ ]
+}

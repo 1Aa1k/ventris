@@ -1,0 +1,1964 @@
+{
+ "uid": "tigrisat",
+ "title": "TIGRISAT",
+ "tags": [
+  "satnogs"
+ ],
+ "timezone": "utc",
+ "editable": false,
+ "schemaVersion": 39,
+ "refresh": "1h",
+ "time": {
+  "from": "now-10y",
+  "to": "now"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "suid",
+    "type": "constant",
+    "hide": 2,
+    "query": "40043",
+    "skipUrlSync": false,
+    "current": {
+     "text": "40043",
+     "value": "40043"
+    }
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "stat",
+   "title": "Last heard",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "Time of the newest frame in the database.",
+   "gridPos": {
+    "h": 4,
+    "w": 6,
+    "x": 0,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT last(\"payload_len\") FROM \"$suid\""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "dateTimeAsIso",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^Time$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "Station",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "SatNOGS station that received the newest frame.",
+   "gridPos": {
+    "h": 4,
+    "w": 6,
+    "x": 6,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT last(\"payload_len\"), \"station\" FROM \"$suid\""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^station$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "Frames in range",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "Decoded frames in the selected time range.",
+   "gridPos": {
+    "h": 4,
+    "w": 6,
+    "x": 12,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT count(\"payload_len\") FROM \"$suid\" WHERE $timeFilter"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^count$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "Last block",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "Payload length of the newest frame: 22 beacon, 64 status, 100 sensors, 152 power.",
+   "gridPos": {
+    "h": 4,
+    "w": 6,
+    "x": 18,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT last(\"payload_len\") FROM \"$suid\""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "mappings": [
+      {
+       "type": "value",
+       "options": {
+        "22": {
+         "text": "beacon (22 bytes)"
+        },
+        "64": {
+         "text": "status (64 bytes)"
+        },
+        "100": {
+         "text": "sensors (100 bytes)"
+        },
+        "152": {
+         "text": "power (152 bytes)"
+        }
+       }
+      }
+     ],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^last$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 10,
+   "type": "timeseries",
+   "title": "Gyroscope X Y Z (raw count)",
+   "description": "Raw value as transmitted. Byte layout reverse engineered from SatNOGS frames; evidence per field in reports/tigrisat-format.md. No unit or scaling is published for this satellite, so none is applied.",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "gyro_x",
+     "query": "SELECT last(\"gyro_x\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "gyro_y",
+     "query": "SELECT last(\"gyro_y\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "gyro_z",
+     "query": "SELECT last(\"gyro_z\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 11,
+   "type": "timeseries",
+   "title": "Magnetometer X Y Z (raw count)",
+   "description": "Raw value as transmitted. Byte layout reverse engineered from SatNOGS frames; evidence per field in reports/tigrisat-format.md. No unit or scaling is published for this satellite, so none is applied.",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "magn_x",
+     "query": "SELECT last(\"magn_x\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "magn_y",
+     "query": "SELECT last(\"magn_y\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "magn_z",
+     "query": "SELECT last(\"magn_z\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 12,
+   "type": "timeseries",
+   "title": "Accelerometer X Y Z (raw count)",
+   "description": "Raw value as transmitted. Byte layout reverse engineered from SatNOGS frames; evidence per field in reports/tigrisat-format.md. No unit or scaling is published for this satellite, so none is applied.",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 13
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "accel_x",
+     "query": "SELECT last(\"accel_x\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "accel_y",
+     "query": "SELECT last(\"accel_y\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "accel_z",
+     "query": "SELECT last(\"accel_z\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 13,
+   "type": "timeseries",
+   "title": "CPU and FPGA temperature (raw count)",
+   "description": "Raw value as transmitted. Byte layout reverse engineered from SatNOGS frames; evidence per field in reports/tigrisat-format.md. No unit or scaling is published for this satellite, so none is applied.",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 13
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "temp_cpu_raw",
+     "query": "SELECT last(\"temp_cpu_raw\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "temp_fpga_raw",
+     "query": "SELECT last(\"temp_fpga_raw\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 14,
+   "type": "timeseries",
+   "title": "OBC clock date (year since 2000, month, day) (raw count)",
+   "description": "Raw value as transmitted. Byte layout reverse engineered from SatNOGS frames; evidence per field in reports/tigrisat-format.md. No unit or scaling is published for this satellite, so none is applied.",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 22
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "obc_year",
+     "query": "SELECT last(\"obc_year\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "obc_month",
+     "query": "SELECT last(\"obc_month\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "obc_day",
+     "query": "SELECT last(\"obc_day\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 15,
+   "type": "timeseries",
+   "title": "Block length per frame (bytes)",
+   "description": "Payload bytes after the 16-byte AX.25 header: 22 beacon, 64 status, 100 sensors, 152 power.",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 22
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "payload_len",
+     "query": "SELECT last(\"payload_len\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "bytes"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 16,
+   "type": "timeseries",
+   "title": "Status bytes 0-7 (raw count)",
+   "description": "Raw value as transmitted. Byte layout reverse engineered from SatNOGS frames; evidence per field in reports/tigrisat-format.md. No unit or scaling is published for this satellite, so none is applied.",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 31
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_00",
+     "query": "SELECT last(\"st_unknown_00\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_01",
+     "query": "SELECT last(\"st_unknown_01\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_02",
+     "query": "SELECT last(\"st_unknown_02\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "D",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_03",
+     "query": "SELECT last(\"st_unknown_03\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "E",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_04",
+     "query": "SELECT last(\"st_unknown_04\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "F",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_05",
+     "query": "SELECT last(\"st_unknown_05\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "G",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_06",
+     "query": "SELECT last(\"st_unknown_06\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "H",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_07",
+     "query": "SELECT last(\"st_unknown_07\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 17,
+   "type": "timeseries",
+   "title": "Status bytes 8-21 (raw count)",
+   "description": "Raw value as transmitted. Byte layout reverse engineered from SatNOGS frames; evidence per field in reports/tigrisat-format.md. No unit or scaling is published for this satellite, so none is applied.",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 31
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_08",
+     "query": "SELECT last(\"st_unknown_08\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_09",
+     "query": "SELECT last(\"st_unknown_09\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_10",
+     "query": "SELECT last(\"st_unknown_10\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "D",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_11",
+     "query": "SELECT last(\"st_unknown_11\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "E",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_12",
+     "query": "SELECT last(\"st_unknown_12\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "F",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_13",
+     "query": "SELECT last(\"st_unknown_13\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "G",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_14",
+     "query": "SELECT last(\"st_unknown_14\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "H",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_15",
+     "query": "SELECT last(\"st_unknown_15\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "I",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_16",
+     "query": "SELECT last(\"st_unknown_16\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "J",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_17",
+     "query": "SELECT last(\"st_unknown_17\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "K",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_18",
+     "query": "SELECT last(\"st_unknown_18\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "L",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_19",
+     "query": "SELECT last(\"st_unknown_19\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "M",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_20",
+     "query": "SELECT last(\"st_unknown_20\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "N",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_21",
+     "query": "SELECT last(\"st_unknown_21\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 18,
+   "type": "timeseries",
+   "title": "Status bytes 43, 47-49 (raw count)",
+   "description": "Raw value as transmitted. Byte layout reverse engineered from SatNOGS frames; evidence per field in reports/tigrisat-format.md. No unit or scaling is published for this satellite, so none is applied.",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 40
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_43",
+     "query": "SELECT last(\"st_unknown_43\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_47",
+     "query": "SELECT last(\"st_unknown_47\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_48",
+     "query": "SELECT last(\"st_unknown_48\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "D",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "st_unknown_49",
+     "query": "SELECT last(\"st_unknown_49\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 19,
+   "type": "timeseries",
+   "title": "Power header (raw count)",
+   "description": "Raw value as transmitted. Byte layout reverse engineered from SatNOGS frames; evidence per field in reports/tigrisat-format.md. No unit or scaling is published for this satellite, so none is applied.",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 40
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_00",
+     "query": "SELECT last(\"pw_unknown_00\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_04",
+     "query": "SELECT last(\"pw_unknown_04\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_05",
+     "query": "SELECT last(\"pw_unknown_05\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "D",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_06",
+     "query": "SELECT last(\"pw_unknown_06\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "E",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_07",
+     "query": "SELECT last(\"pw_unknown_07\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "F",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_08",
+     "query": "SELECT last(\"pw_unknown_08\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "G",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_09",
+     "query": "SELECT last(\"pw_unknown_09\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 20,
+   "type": "timeseries",
+   "title": "Power words 10-34 (raw count)",
+   "description": "Raw value as transmitted. Byte layout reverse engineered from SatNOGS frames; evidence per field in reports/tigrisat-format.md. No unit or scaling is published for this satellite, so none is applied.",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 49
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_10",
+     "query": "SELECT last(\"pw_unknown_10\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_12",
+     "query": "SELECT last(\"pw_unknown_12\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_14",
+     "query": "SELECT last(\"pw_unknown_14\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "D",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_16",
+     "query": "SELECT last(\"pw_unknown_16\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "E",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_18",
+     "query": "SELECT last(\"pw_unknown_18\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "F",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_20",
+     "query": "SELECT last(\"pw_unknown_20\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "G",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_22",
+     "query": "SELECT last(\"pw_unknown_22\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "H",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_24",
+     "query": "SELECT last(\"pw_unknown_24\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "I",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_26",
+     "query": "SELECT last(\"pw_unknown_26\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "J",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_28",
+     "query": "SELECT last(\"pw_unknown_28\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "K",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_30",
+     "query": "SELECT last(\"pw_unknown_30\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "L",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_32",
+     "query": "SELECT last(\"pw_unknown_32\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "M",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_34",
+     "query": "SELECT last(\"pw_unknown_34\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 22,
+   "type": "timeseries",
+   "title": "Power words 36-60 (raw count)",
+   "description": "Raw value as transmitted. Byte layout reverse engineered from SatNOGS frames; evidence per field in reports/tigrisat-format.md. No unit or scaling is published for this satellite, so none is applied.",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 49
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_36",
+     "query": "SELECT last(\"pw_unknown_36\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_38",
+     "query": "SELECT last(\"pw_unknown_38\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_40",
+     "query": "SELECT last(\"pw_unknown_40\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "D",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_42",
+     "query": "SELECT last(\"pw_unknown_42\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "E",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_44",
+     "query": "SELECT last(\"pw_unknown_44\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "F",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_46",
+     "query": "SELECT last(\"pw_unknown_46\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "G",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_48",
+     "query": "SELECT last(\"pw_unknown_48\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "H",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_50",
+     "query": "SELECT last(\"pw_unknown_50\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "I",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_52",
+     "query": "SELECT last(\"pw_unknown_52\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "J",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_54",
+     "query": "SELECT last(\"pw_unknown_54\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "K",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_56",
+     "query": "SELECT last(\"pw_unknown_56\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "L",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_58",
+     "query": "SELECT last(\"pw_unknown_58\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "M",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_60",
+     "query": "SELECT last(\"pw_unknown_60\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 23,
+   "type": "timeseries",
+   "title": "Power words 62-86 (raw count)",
+   "description": "Raw value as transmitted. Byte layout reverse engineered from SatNOGS frames; evidence per field in reports/tigrisat-format.md. No unit or scaling is published for this satellite, so none is applied.",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 58
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_62",
+     "query": "SELECT last(\"pw_unknown_62\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_64",
+     "query": "SELECT last(\"pw_unknown_64\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_66",
+     "query": "SELECT last(\"pw_unknown_66\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "D",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_68",
+     "query": "SELECT last(\"pw_unknown_68\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "E",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_70",
+     "query": "SELECT last(\"pw_unknown_70\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "F",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_72",
+     "query": "SELECT last(\"pw_unknown_72\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "G",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_74",
+     "query": "SELECT last(\"pw_unknown_74\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "H",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_76",
+     "query": "SELECT last(\"pw_unknown_76\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "I",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_78",
+     "query": "SELECT last(\"pw_unknown_78\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "J",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_80",
+     "query": "SELECT last(\"pw_unknown_80\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "K",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_82",
+     "query": "SELECT last(\"pw_unknown_82\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "L",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_84",
+     "query": "SELECT last(\"pw_unknown_84\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "M",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_86",
+     "query": "SELECT last(\"pw_unknown_86\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 24,
+   "type": "timeseries",
+   "title": "Power words 88-106 (raw count)",
+   "description": "Raw value as transmitted. Byte layout reverse engineered from SatNOGS frames; evidence per field in reports/tigrisat-format.md. No unit or scaling is published for this satellite, so none is applied.",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 58
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_88",
+     "query": "SELECT last(\"pw_unknown_88\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_90",
+     "query": "SELECT last(\"pw_unknown_90\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_92",
+     "query": "SELECT last(\"pw_unknown_92\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "D",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_94",
+     "query": "SELECT last(\"pw_unknown_94\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "E",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_96",
+     "query": "SELECT last(\"pw_unknown_96\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "F",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_98",
+     "query": "SELECT last(\"pw_unknown_98\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "G",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_100",
+     "query": "SELECT last(\"pw_unknown_100\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "H",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_102",
+     "query": "SELECT last(\"pw_unknown_102\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "I",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_104",
+     "query": "SELECT last(\"pw_unknown_104\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "J",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pw_unknown_106",
+     "query": "SELECT last(\"pw_unknown_106\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 21,
+   "type": "text",
+   "title": "Data source and credit",
+   "gridPos": {
+    "h": 9,
+    "w": 24,
+    "x": 0,
+    "y": 67
+   },
+   "options": {
+    "mode": "markdown",
+    "content": "**Data:** [SatNOGS Network](https://network.satnogs.org/) observations of TIGRISAT (NORAD 40043), CC BY-SA 4.0. Every point is tagged with the observation id and the station that received it, and is stamped with the time of the demodulated frame.\n\n**Decoding:** ksy/tigrisat.ksy in this repository, reverse engineered from those frames. No public byte layout exists; the evidence for every named field is in reports/tigrisat-format.md. Sensor names follow the channel order shown by the DK3WN TIGRISAT decoder (OBC time, gyro, magnetometer, accelerometer, CPU and FPGA temperature) and were matched by value ranges and the OBC date.\n\n**Units:** none. No scaling is published, so every value is the raw integer as sent. Status and power fields are not identified and keep their byte-offset names.\n\n**When:** sensors and power blocks were heard 2017-2020; since 2020 the satellite sends only the beacon, status blocks and 1-byte frames.\n"
+   }
+  }
+ ]
+}

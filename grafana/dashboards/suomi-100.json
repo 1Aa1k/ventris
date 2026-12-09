@@ -1,0 +1,1275 @@
+{
+ "uid": "suomi-100",
+ "title": "Suomi 100",
+ "tags": [
+  "satnogs"
+ ],
+ "timezone": "utc",
+ "editable": false,
+ "schemaVersion": 39,
+ "refresh": "5m",
+ "time": {
+  "from": "now-7d",
+  "to": "now"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "suid",
+    "type": "constant",
+    "hide": 2,
+    "query": "43804",
+    "skipUrlSync": false,
+    "current": {
+     "text": "43804",
+     "value": "43804"
+    }
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "stat",
+   "title": "Last heard",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "Time of the newest frame in the database.",
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 0,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT last(\"csp_priority\") FROM \"$suid\""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "dateTimeAsIso",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^Time$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "Station",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "SatNOGS station that received the newest frame.",
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 4,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT last(\"csp_priority\"), \"station\" FROM \"$suid\""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^station$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "Frames today",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "CRC-verified frames stored since 00:00 UTC today.",
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 8,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT count(\"csp_priority\") FROM \"$suid\" WHERE $timeFilter"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^count$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   },
+   "timeFrom": "now/d",
+   "hideTimeOverride": true
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "Battery raw",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "Battery voltage channel as transmitted. No calibration is published, so no volts.",
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 12,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT last(\"b0_eps_batt_v\") FROM \"$suid\""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^last$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 5,
+   "type": "stat",
+   "title": "Battery mode",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "EPS battery mode code as transmitted; its meaning is not published.",
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 16,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT last(\"b0_eps_batt_mode\") FROM \"$suid\""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^last$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 6,
+   "type": "stat",
+   "title": "Boots",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "EPS boot counter in the newest beacon 1 frame.",
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 20,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT last(\"b1_eps_boot_count\") FROM \"$suid\""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^last$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 10,
+   "type": "timeseries",
+   "title": "EPS voltages (beacon 0) (raw count)",
+   "description": "Raw values exactly as transmitted; no scaling or unit is published. Layout: https://github.com/daniestevez/gr-satellites/blob/cb5d0fca22ed439e9ce029516b755491a57c5764/python/telemetry/suomi100.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_batt_v",
+     "query": "SELECT mean(\"b0_eps_batt_v\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_pv_v_1",
+     "query": "SELECT mean(\"b0_eps_pv_v_1\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_pv_v_2",
+     "query": "SELECT mean(\"b0_eps_pv_v_2\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "D",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_pv_v_3",
+     "query": "SELECT mean(\"b0_eps_pv_v_3\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw count"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 11,
+   "type": "timeseries",
+   "title": "EPS solar and battery currents (beacon 0) (raw count)",
+   "description": "Raw values exactly as transmitted; no scaling or unit is published. Layout: https://github.com/daniestevez/gr-satellites/blob/cb5d0fca22ed439e9ce029516b755491a57c5764/python/telemetry/suomi100.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_pv_cur_1",
+     "query": "SELECT mean(\"b0_eps_pv_cur_1\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_pv_cur_2",
+     "query": "SELECT mean(\"b0_eps_pv_cur_2\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_pv_cur_3",
+     "query": "SELECT mean(\"b0_eps_pv_cur_3\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "D",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_batt_in_cur",
+     "query": "SELECT mean(\"b0_eps_batt_in_cur\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "E",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_batt_out_cur",
+     "query": "SELECT mean(\"b0_eps_batt_out_cur\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw count"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 12,
+   "type": "timeseries",
+   "title": "EPS output currents (beacon 0) (raw count)",
+   "description": "Raw values exactly as transmitted; no scaling or unit is published. Layout: https://github.com/daniestevez/gr-satellites/blob/cb5d0fca22ed439e9ce029516b755491a57c5764/python/telemetry/suomi100.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 13
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_output_cur_1",
+     "query": "SELECT mean(\"b0_eps_output_cur_1\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_output_cur_2",
+     "query": "SELECT mean(\"b0_eps_output_cur_2\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_output_cur_3",
+     "query": "SELECT mean(\"b0_eps_output_cur_3\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "D",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_output_cur_4",
+     "query": "SELECT mean(\"b0_eps_output_cur_4\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "E",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_output_cur_5",
+     "query": "SELECT mean(\"b0_eps_output_cur_5\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "F",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_output_cur_6",
+     "query": "SELECT mean(\"b0_eps_output_cur_6\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "G",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_output_cur_7",
+     "query": "SELECT mean(\"b0_eps_output_cur_7\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw count"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 13,
+   "type": "timeseries",
+   "title": "EPS temperatures (beacon 0) (raw count)",
+   "description": "Raw values exactly as transmitted; no scaling or unit is published. Layout: https://github.com/daniestevez/gr-satellites/blob/cb5d0fca22ed439e9ce029516b755491a57c5764/python/telemetry/suomi100.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 13
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_temp_1",
+     "query": "SELECT mean(\"b0_eps_temp_1\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_temp_2",
+     "query": "SELECT mean(\"b0_eps_temp_2\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_temp_3",
+     "query": "SELECT mean(\"b0_eps_temp_3\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "D",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_temp_4",
+     "query": "SELECT mean(\"b0_eps_temp_4\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "E",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_temp_5",
+     "query": "SELECT mean(\"b0_eps_temp_5\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "F",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_eps_temp_6",
+     "query": "SELECT mean(\"b0_eps_temp_6\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw count"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 14,
+   "type": "timeseries",
+   "title": "COM radio levels (beacon 0) (raw count)",
+   "description": "Raw values exactly as transmitted; no scaling or unit is published. Layout: https://github.com/daniestevez/gr-satellites/blob/cb5d0fca22ed439e9ce029516b755491a57c5764/python/telemetry/suomi100.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 22
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_com_rssi",
+     "query": "SELECT mean(\"b0_com_rssi\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_com_rferr",
+     "query": "SELECT mean(\"b0_com_rferr\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_com_rssi_bgnd",
+     "query": "SELECT mean(\"b0_com_rssi_bgnd\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw count"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 15,
+   "type": "timeseries",
+   "title": "COM temperatures (beacon 0) (raw count)",
+   "description": "Raw values exactly as transmitted; no scaling or unit is published. Layout: https://github.com/daniestevez/gr-satellites/blob/cb5d0fca22ed439e9ce029516b755491a57c5764/python/telemetry/suomi100.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 22
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_com_temp_1",
+     "query": "SELECT mean(\"b0_com_temp_1\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_com_temp_2",
+     "query": "SELECT mean(\"b0_com_temp_2\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw count"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 16,
+   "type": "timeseries",
+   "title": "OBC currents (beacon 0) (raw count)",
+   "description": "Raw values exactly as transmitted; no scaling or unit is published. Layout: https://github.com/daniestevez/gr-satellites/blob/cb5d0fca22ed439e9ce029516b755491a57c5764/python/telemetry/suomi100.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 31
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_obc_cur_1",
+     "query": "SELECT mean(\"b0_obc_cur_1\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_obc_cur_2",
+     "query": "SELECT mean(\"b0_obc_cur_2\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_obc_cur_3",
+     "query": "SELECT mean(\"b0_obc_cur_3\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "D",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_obc_cur_4",
+     "query": "SELECT mean(\"b0_obc_cur_4\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "E",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_obc_cur_5",
+     "query": "SELECT mean(\"b0_obc_cur_5\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "F",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_obc_cur_6",
+     "query": "SELECT mean(\"b0_obc_cur_6\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw count"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 17,
+   "type": "timeseries",
+   "title": "OBC temperatures (beacon 0) (raw count)",
+   "description": "Raw values exactly as transmitted; no scaling or unit is published. Layout: https://github.com/daniestevez/gr-satellites/blob/cb5d0fca22ed439e9ce029516b755491a57c5764/python/telemetry/suomi100.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 31
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_obc_temp_1",
+     "query": "SELECT mean(\"b0_obc_temp_1\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b0_obc_temp_2",
+     "query": "SELECT mean(\"b0_obc_temp_2\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw count"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 18,
+   "type": "timeseries",
+   "title": "Boot counters (beacon 1) (raw count)",
+   "description": "Raw values exactly as transmitted; no scaling or unit is published. Layout: https://github.com/daniestevez/gr-satellites/blob/cb5d0fca22ed439e9ce029516b755491a57c5764/python/telemetry/suomi100.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 40
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b1_eps_boot_count",
+     "query": "SELECT mean(\"b1_eps_boot_count\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b1_com_boot_count",
+     "query": "SELECT mean(\"b1_com_boot_count\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b1_obc_boot_count",
+     "query": "SELECT mean(\"b1_obc_boot_count\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw count"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 19,
+   "type": "timeseries",
+   "title": "COM traffic counters (beacon 1) (raw count)",
+   "description": "Raw values exactly as transmitted; no scaling or unit is published. Layout: https://github.com/daniestevez/gr-satellites/blob/cb5d0fca22ed439e9ce029516b755491a57c5764/python/telemetry/suomi100.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 40
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b1_com_total_tx_count",
+     "query": "SELECT mean(\"b1_com_total_tx_count\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "b1_com_total_rx_count",
+     "query": "SELECT mean(\"b1_com_total_rx_count\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw count"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 21,
+   "type": "text",
+   "title": "Data source and credit",
+   "gridPos": {
+    "h": 6,
+    "w": 24,
+    "x": 0,
+    "y": 49
+   },
+   "options": {
+    "mode": "markdown",
+    "content": "**Data:** [SatNOGS Network](https://network.satnogs.org/) observations of Suomi 100 (NORAD 43804), CC BY-SA. Every point is tagged with the observation id and the station that received it, and is stamped with the time of the observation, not the satellite's own clock (which reads year 2068).\n\n**Decoding:** the Suomi 100 ksy decoder in this repository, written from the [gr-satellites suomi100 parser](https://github.com/daniestevez/gr-satellites/blob/cb5d0fca22ed439e9ce029516b755491a57c5764/python/telemetry/suomi100.py) (GPL-3.0-or-later). Frames whose CSP CRC32C does not verify are skipped and counted, never decoded.\n\n**Units:** none. No calibration or unit is published for this satellite, so every value is a raw count as transmitted.\n"
+   }
+  }
+ ]
+}

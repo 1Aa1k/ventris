@@ -1,0 +1,11 @@
+apiVersion: 1
+providers:
+  - name: satdecode
+    folder: SatNOGS satellites
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    updateIntervalSeconds: 60
+    options:
+      path: ${SATDECODE_HOME}/grafana/dashboards
+      foldersFromFilesStructure: false

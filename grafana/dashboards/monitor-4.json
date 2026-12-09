@@ -1,0 +1,1578 @@
+{
+ "uid": "monitor-4",
+ "title": "Monitor-4",
+ "tags": [
+  "satnogs"
+ ],
+ "timezone": "utc",
+ "editable": false,
+ "schemaVersion": 39,
+ "refresh": "5m",
+ "time": {
+  "from": "now-7d",
+  "to": "now"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "suid",
+    "type": "constant",
+    "hide": 2,
+    "query": "57182",
+    "skipUrlSync": false,
+    "current": {
+     "text": "57182",
+     "value": "57182"
+    }
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "stat",
+   "title": "Last heard",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "Time of the newest frame in the database.",
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 0,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT last(\"uuhf\") FROM \"$suid\""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "dateTimeAsIso",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^Time$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "Station",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "SatNOGS station that received the newest frame.",
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 4,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT last(\"uuhf\"), \"station\" FROM \"$suid\""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^station$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "Frames today",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "Frames stored since 00:00 UTC today.",
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 8,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT count(\"uuhf\") FROM \"$suid\" WHERE $timeFilter"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^count$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   },
+   "timeFrom": "now/d",
+   "hideTimeOverride": true
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "UHF voltage",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "uuhf, UHF voltage in mV per the ksy field doc.",
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 12,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT last(\"uuhf\") FROM \"$suid\""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "mvolt",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^last$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 5,
+   "type": "stat",
+   "title": "UHF temperature",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "t_uhf, degree C per the ksy field doc.",
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 16,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT last(\"t_uhf\") FROM \"$suid\""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "celsius",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^last$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 6,
+   "type": "stat",
+   "title": "UHF resets",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "nres_uhf, UHF reset counter.",
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 20,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT last(\"nres_uhf\") FROM \"$suid\""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^last$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 10,
+   "type": "timeseries",
+   "title": "UHF voltage (mV)",
+   "description": "UHF beacon (0x4246) and power-supply (0xED21) blocks decoded by the ksy layout and checked field by field against SatsDecoder usp.py. Units as stated there. Layout: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy Oracle: https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "uuhf",
+     "query": "SELECT mean(\"uuhf\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "mvolt",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "mV"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 11,
+   "type": "timeseries",
+   "title": "UHF temperatures (degC)",
+   "description": "UHF beacon (0x4246) and power-supply (0xED21) blocks decoded by the ksy layout and checked field by field against SatsDecoder usp.py. Units as stated there. Layout: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy Oracle: https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "t_amp",
+     "query": "SELECT mean(\"t_amp\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "t_uhf",
+     "query": "SELECT mean(\"t_uhf\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "celsius",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "degC"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 12,
+   "type": "timeseries",
+   "title": "UHF radio power (dBm)",
+   "description": "UHF beacon (0x4246) and power-supply (0xED21) blocks decoded by the ksy layout and checked field by field against SatsDecoder usp.py. Units as stated there. Layout: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy Oracle: https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 13
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pf",
+     "query": "SELECT mean(\"pf\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pb",
+     "query": "SELECT mean(\"pb\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "dBm",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "dBm"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 13,
+   "type": "timeseries",
+   "title": "UHF noise idle RSSI (negative) (raw count)",
+   "description": "UHF beacon (0x4246) and power-supply (0xED21) blocks decoded by the ksy layout and checked field by field against SatsDecoder usp.py. Units as stated there. Layout: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy Oracle: https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 13
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "rssi_idle",
+     "query": "SELECT mean(\"rssi_idle\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 14,
+   "type": "timeseries",
+   "title": "UHF current (raw count)",
+   "description": "UHF beacon (0x4246) and power-supply (0xED21) blocks decoded by the ksy layout and checked field by field against SatsDecoder usp.py. Units as stated there. Layout: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy Oracle: https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 22
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "current_uhf",
+     "query": "SELECT mean(\"current_uhf\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 15,
+   "type": "timeseries",
+   "title": "UHF uptime (s)",
+   "description": "UHF beacon (0x4246) and power-supply (0xED21) blocks decoded by the ksy layout and checked field by field against SatsDecoder usp.py. Units as stated there. Layout: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy Oracle: https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 22
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "uptime_uhf",
+     "query": "SELECT mean(\"uptime_uhf\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "s"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 16,
+   "type": "timeseries",
+   "title": "UHF reset counter (raw count)",
+   "description": "UHF beacon (0x4246) and power-supply (0xED21) blocks decoded by the ksy layout and checked field by field against SatsDecoder usp.py. Units as stated there. Layout: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy Oracle: https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 31
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "nres_uhf",
+     "query": "SELECT mean(\"nres_uhf\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 17,
+   "type": "timeseries",
+   "title": "UHF service flags (raw count)",
+   "description": "UHF beacon (0x4246) and power-supply (0xED21) blocks decoded by the ksy layout and checked field by field against SatsDecoder usp.py. Units as stated there. Layout: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy Oracle: https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 31
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "fl_uhf",
+     "query": "SELECT mean(\"fl_uhf\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 18,
+   "type": "timeseries",
+   "title": "Uplink bitrate (raw count)",
+   "description": "UHF beacon (0x4246) and power-supply (0xED21) blocks decoded by the ksy layout and checked field by field against SatsDecoder usp.py. Units as stated there. Layout: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy Oracle: https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 40
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "rxbitrate",
+     "query": "SELECT mean(\"rxbitrate\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 19,
+   "type": "timeseries",
+   "title": "Schedule executor (raw count)",
+   "description": "UHF beacon (0x4246) and power-supply (0xED21) blocks decoded by the ksy layout and checked field by field against SatsDecoder usp.py. Units as stated there. Layout: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy Oracle: https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 40
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "num_active_schedules",
+     "query": "SELECT mean(\"num_active_schedules\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "backup_sch_active",
+     "query": "SELECT mean(\"backup_sch_active\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "reset_during_sch",
+     "query": "SELECT mean(\"reset_during_sch\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 20,
+   "type": "timeseries",
+   "title": "Battery voltage (mV)",
+   "description": "UHF beacon (0x4246) and power-supply (0xED21) blocks decoded by the ksy layout and checked field by field against SatsDecoder usp.py. Units as stated there. Layout: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy Oracle: https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 49
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "uab",
+     "query": "SELECT mean(\"uab\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "mvolt",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "mV"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 22,
+   "type": "timeseries",
+   "title": "Battery current (negative = discharging) (mA)",
+   "description": "UHF beacon (0x4246) and power-supply (0xED21) blocks decoded by the ksy layout and checked field by field against SatsDecoder usp.py. Units as stated there. Layout: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy Oracle: https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 49
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "iab",
+     "query": "SELECT mean(\"iab\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "mamp",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "mA"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 23,
+   "type": "timeseries",
+   "title": "Solar panel voltage (mV)",
+   "description": "UHF beacon (0x4246) and power-supply (0xED21) blocks decoded by the ksy layout and checked field by field against SatsDecoder usp.py. Units as stated there. Layout: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy Oracle: https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 58
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "usb1",
+     "query": "SELECT mean(\"usb1\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "usb2",
+     "query": "SELECT mean(\"usb2\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "usb3",
+     "query": "SELECT mean(\"usb3\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "mvolt",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "mV"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 24,
+   "type": "timeseries",
+   "title": "Solar panel current (mA)",
+   "description": "UHF beacon (0x4246) and power-supply (0xED21) blocks decoded by the ksy layout and checked field by field against SatsDecoder usp.py. Units as stated there. Layout: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy Oracle: https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 58
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "isb1",
+     "query": "SELECT mean(\"isb1\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "isb2",
+     "query": "SELECT mean(\"isb2\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "isb3",
+     "query": "SELECT mean(\"isb3\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "mamp",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "mA"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 25,
+   "type": "timeseries",
+   "title": "Battery temperatures (degC)",
+   "description": "UHF beacon (0x4246) and power-supply (0xED21) blocks decoded by the ksy layout and checked field by field against SatsDecoder usp.py. Units as stated there. Layout: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy Oracle: https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 67
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "t1_pw",
+     "query": "SELECT mean(\"t1_pw_conv\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "t2_pw",
+     "query": "SELECT mean(\"t2_pw_conv\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "t3_pw",
+     "query": "SELECT mean(\"t3_pw_conv\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "D",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "t4_pw",
+     "query": "SELECT mean(\"t4_pw_conv\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "celsius",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "degC"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 26,
+   "type": "timeseries",
+   "title": "Channel currents (mA)",
+   "description": "UHF beacon (0x4246) and power-supply (0xED21) blocks decoded by the ksy layout and checked field by field against SatsDecoder usp.py. Units as stated there. Layout: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy Oracle: https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 67
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "ich1",
+     "query": "SELECT mean(\"ich1\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "ich2",
+     "query": "SELECT mean(\"ich2\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "ich3",
+     "query": "SELECT mean(\"ich3\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "D",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "ich4",
+     "query": "SELECT mean(\"ich4\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "E",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "ich5",
+     "query": "SELECT mean(\"ich5\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "mamp",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "mA"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 27,
+   "type": "timeseries",
+   "title": "Power system counters (raw count)",
+   "description": "UHF beacon (0x4246) and power-supply (0xED21) blocks decoded by the ksy layout and checked field by field against SatsDecoder usp.py. Units as stated there. Layout: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy Oracle: https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 76
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "reg_tel_id",
+     "query": "SELECT mean(\"reg_tel_id\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "nres_ps",
+     "query": "SELECT mean(\"nres_ps\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "fl_ps",
+     "query": "SELECT mean(\"fl_ps\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 28,
+   "type": "timeseries",
+   "title": "Power system flag bytes (raw count)",
+   "description": "UHF beacon (0x4246) and power-supply (0xED21) blocks decoded by the ksy layout and checked field by field against SatsDecoder usp.py. Units as stated there. Layout: https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy Oracle: https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 76
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "flags1",
+     "query": "SELECT mean(\"flags1\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "flags2",
+     "query": "SELECT mean(\"flags2\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "flags3",
+     "query": "SELECT mean(\"flags3\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 21,
+   "type": "text",
+   "title": "Data source and credit",
+   "gridPos": {
+    "h": 9,
+    "w": 24,
+    "x": 0,
+    "y": 85
+   },
+   "options": {
+    "mode": "markdown",
+    "content": "**Data:** [SatNOGS Network](https://network.satnogs.org/) observations of Monitor-4 (NORAD 57182), CC BY-SA. Every point is tagged with the observation id and the station that received it, and is stamped with the time of the observation.\n\n**Decoding:** the Sputnix USP ksy decoder in this repository ([sputnixusp.ksy](https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders/-/blob/master/ksy/sputnixusp.ksy), satnogs-decoders, GPL-3.0-or-later). Every stored field of the UHF beacon (0x4246) and power-supply (0xED21) packets agrees exactly with a second, independent decoder, [SatsDecoder usp.py](https://github.com/baskiton/SatsDecoder/blob/57fe55d/SatsDecoder/systems/usp.py) (MIT, A. Baskikh), on all 45 test frames.\n\n**Units:** as stated in that decoder's field comments (degree C, dBm, mV, mA, seconds). Battery temperatures are sent in hundredths of a degree and shown divided by 100. Everything else is a raw count as transmitted.\n\n**Not shown:** the power-supply packet's own clock, which reads 2018 on every frame (unset), and the reserved byte.\n"
+   }
+  }
+ ]
+}

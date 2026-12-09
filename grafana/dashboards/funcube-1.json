@@ -1,0 +1,1178 @@
+{
+ "uid": "funcube-1",
+ "title": "FUNcube-1",
+ "tags": [
+  "satnogs"
+ ],
+ "timezone": "utc",
+ "editable": false,
+ "schemaVersion": 39,
+ "refresh": "5m",
+ "time": {
+  "from": "now-7d",
+  "to": "now"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "suid",
+    "type": "constant",
+    "hide": 2,
+    "query": "39444",
+    "skipUrlSync": false,
+    "current": {
+     "text": "39444",
+     "value": "39444"
+    }
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "stat",
+   "title": "Last heard",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "Time of the newest frame in the database.",
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 0,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT last(\"reboot_count\") FROM \"$suid\""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "dateTimeAsIso",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^Time$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "Station",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "SatNOGS station that received the newest frame.",
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 4,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT last(\"reboot_count\"), \"station\" FROM \"$suid\""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^station$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "Frames today",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "Frames stored since 00:00 UTC today.",
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 8,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT count(\"reboot_count\") FROM \"$suid\" WHERE $timeFilter"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^count$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   },
+   "timeFrom": "now/d",
+   "hideTimeOverride": true
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "Battery raw",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "Battery voltage channel as transmitted. AMSAT-UK publishes no calibration for it, so no volts.",
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 12,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT last(\"battery_voltage\") FROM \"$suid\""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^last$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 5,
+   "type": "stat",
+   "title": "Sun/eclipse",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "The satellite's own \"in eclipse mode\" flag (spec section 4), in the newest frame.",
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 16,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT last(\"in_eclipse_mode\") FROM \"$suid\""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "mappings": [
+      {
+       "type": "value",
+       "options": {
+        "0": {
+         "text": "Sunlit",
+         "index": 0
+        },
+        "1": {
+         "text": "Eclipse",
+         "index": 1
+        }
+       }
+      }
+     ],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^last$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 6,
+   "type": "stat",
+   "title": "Restarts",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "description": "EPS reboot counter, newest frame.",
+   "gridPos": {
+    "h": 4,
+    "w": 4,
+    "x": 20,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT last(\"reboot_count\") FROM \"$suid\""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "mappings": [],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "text",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false,
+     "fields": "/^last$/"
+    },
+    "textMode": "value",
+    "colorMode": "none",
+    "graphMode": "none",
+    "justifyMode": "center"
+   }
+  },
+  {
+   "id": 10,
+   "type": "timeseries",
+   "title": "EPS (raw count)",
+   "description": "EPS channels exactly as transmitted. Spec: https://funcube.org.uk/wp-content/uploads/2010/11/funcube-handbook-en_v13.pdf and the AMSAT-UK downlink spec.",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "battery_voltage",
+     "query": "SELECT mean(\"battery_voltage\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "photo_voltage_1",
+     "query": "SELECT mean(\"photo_voltage_1\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "photo_voltage_2",
+     "query": "SELECT mean(\"photo_voltage_2\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "D",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "photo_voltage_3",
+     "query": "SELECT mean(\"photo_voltage_3\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "E",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "total_photo_current",
+     "query": "SELECT mean(\"total_photo_current\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "F",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "total_system_current",
+     "query": "SELECT mean(\"total_system_current\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw count"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 11,
+   "type": "timeseries",
+   "title": "Bus voltages (cited conversion, unit not published)",
+   "description": "Conversions: https://github.com/daniestevez/gr-satellites/blob/ce0571b0efa6b5d76951c55a0300af81cd518600/python/telemetry/funcube.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "bus_3v3_voltage",
+     "query": "SELECT mean(\"bus_3v3_voltage_conv\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "bus_5v_voltage",
+     "query": "SELECT mean(\"bus_5v_voltage_conv\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "cited conversion, unit not published"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 12,
+   "type": "timeseries",
+   "title": "Temperatures (cited conversion, unit not published)",
+   "description": "Conversions: https://github.com/daniestevez/gr-satellites/blob/ce0571b0efa6b5d76951c55a0300af81cd518600/python/telemetry/funcube.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 13
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "solar_panel_temp_x_plus",
+     "query": "SELECT mean(\"solar_panel_temp_x_plus_conv\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "solar_panel_temp_x_minus",
+     "query": "SELECT mean(\"solar_panel_temp_x_minus_conv\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "solar_panel_temp_y_plus",
+     "query": "SELECT mean(\"solar_panel_temp_y_plus_conv\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "D",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "solar_panel_temp_y_minus",
+     "query": "SELECT mean(\"solar_panel_temp_y_minus_conv\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "E",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "rf_temperature",
+     "query": "SELECT mean(\"rf_temperature_conv\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "cited conversion, unit not published"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 13,
+   "type": "timeseries",
+   "title": "Temperatures (raw count)",
+   "description": "No published conversion for these channels. Spec: https://funcube.org.uk/wp-content/uploads/2010/11/funcube-handbook-en_v13.pdf and the AMSAT-UK downlink spec.",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 13
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "battery_temp",
+     "query": "SELECT mean(\"battery_temp\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "boost_converter_temp_1",
+     "query": "SELECT mean(\"boost_converter_temp_1\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "boost_converter_temp_2",
+     "query": "SELECT mean(\"boost_converter_temp_2\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "D",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "boost_converter_temp_3",
+     "query": "SELECT mean(\"boost_converter_temp_3\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "E",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pa_board_temperature",
+     "query": "SELECT mean(\"pa_board_temperature\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "F",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "ants_temp_0",
+     "query": "SELECT mean(\"ants_temp_0\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "G",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "ants_temp_1",
+     "query": "SELECT mean(\"ants_temp_1\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw count"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 14,
+   "type": "timeseries",
+   "title": "PA RF power (mW)",
+   "description": "Conversions: https://github.com/daniestevez/gr-satellites/blob/ce0571b0efa6b5d76951c55a0300af81cd518600/python/telemetry/funcube.py Unit (mW): https://funcube.org.uk/wp-content/uploads/2010/11/funcube-handbook-en_v13.pdf",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 22
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pa_forward_power",
+     "query": "SELECT mean(\"pa_forward_power_conv\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pa_reverse_power",
+     "query": "SELECT mean(\"pa_reverse_power_conv\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "mwatt",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "mW"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 15,
+   "type": "timeseries",
+   "title": "PA current (mA)",
+   "description": "Conversions: https://github.com/daniestevez/gr-satellites/blob/ce0571b0efa6b5d76951c55a0300af81cd518600/python/telemetry/funcube.py Unit (mA): https://funcube.org.uk/wp-content/uploads/2010/11/funcube-handbook-en_v13.pdf",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 22
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "pa_board_current",
+     "query": "SELECT mean(\"pa_board_current_conv\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "mamp",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "mA"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 16,
+   "type": "timeseries",
+   "title": "RF board currents (cited conversion, unit not published)",
+   "description": "Conversions: https://github.com/daniestevez/gr-satellites/blob/ce0571b0efa6b5d76951c55a0300af81cd518600/python/telemetry/funcube.py",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 31
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "rx_current",
+     "query": "SELECT mean(\"rx_current_conv\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "tx_current_3v3",
+     "query": "SELECT mean(\"tx_current_3v3_conv\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "tx_current_5v",
+     "query": "SELECT mean(\"tx_current_5v_conv\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "cited conversion, unit not published"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 17,
+   "type": "timeseries",
+   "title": "Sun sensors (raw count)",
+   "description": "Real-time sun sensor channels. Spec: https://funcube.org.uk/wp-content/uploads/2010/11/funcube-handbook-en_v13.pdf and the AMSAT-UK downlink spec.",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 31
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "sun_sensor_x_plus",
+     "query": "SELECT mean(\"sun_sensor_x_plus\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "sun_sensor_y_plus",
+     "query": "SELECT mean(\"sun_sensor_y_plus\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "alias": "sun_sensor_z_plus",
+     "query": "SELECT mean(\"sun_sensor_z_plus\") FROM \"$suid\" WHERE $timeFilter GROUP BY time($__interval) fill(none)"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 1,
+      "pointSize": 4,
+      "showPoints": "always",
+      "spanNulls": false,
+      "insertNulls": 900000,
+      "axisLabel": "raw count"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 20,
+   "type": "table",
+   "title": "Latest fitter messages",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "satdecode-influx"
+   },
+   "gridPos": {
+    "h": 12,
+    "w": 24,
+    "x": 0,
+    "y": 40
+   },
+   "description": "Text of fitter-message frames (frame types 14, 17 and 18), newest first, with the receiving station.",
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "satdecode-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "table",
+     "query": "SELECT \"fitter_text\", \"station\", \"observation_id\" FROM \"$suid\" WHERE \"fitter_text\" != '' AND $timeFilter ORDER BY time DESC LIMIT 50"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "fitter_text"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "message"
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "auto",
+         "wrapText": true
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Time"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 190
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "station"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 200
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "observation_id"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 130
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm"
+   }
+  },
+  {
+   "id": 21,
+   "type": "text",
+   "title": "Data source and credit",
+   "gridPos": {
+    "h": 6,
+    "w": 24,
+    "x": 0,
+    "y": 52
+   },
+   "options": {
+    "mode": "markdown",
+    "content": "**Data:** [SatNOGS Network](https://network.satnogs.org/) observations of FUNcube-1 (AO-73, NORAD 39444), CC BY-SA. Every point is tagged with the observation id and the station that received it.\n\n**Decoding:** the FUNcube-1 ksy decoder in this repository, against the AMSAT-UK downlink spec.\n\n**Units:** a value is converted only where a conversion is published ([gr-satellites funcube.py](https://github.com/daniestevez/gr-satellites/blob/ce0571b0efa6b5d76951c55a0300af81cd518600/python/telemetry/funcube.py)). Only the PA power (mW) and PA current (mA) have a published unit ([FUNcube Handbook](https://funcube.org.uk/wp-content/uploads/2010/11/funcube-handbook-en_v13.pdf)). Everything else is a raw count as transmitted.\n"
+   }
+  }
+ ]
+}

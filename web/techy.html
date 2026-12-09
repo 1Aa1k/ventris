@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FUNcube-1 techy directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
+<style>
+:root{--mono:'JetBrains Mono',ui-monospace,monospace;--sans:Geist,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05070a;color:#d8dee9;font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+sup{line-height:0}
+sup a{font:500 10px var(--mono);opacity:.6;text-decoration:none;margin-left:1px}
+sup a:hover{opacity:1}
+.dirlabel{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:14px clamp(16px,2vw,28px);background:#ffd400;color:#000;position:sticky;top:0;z-index:5}
+.dirlabel span{font-weight:400;letter-spacing:0;text-transform:none;margin-left:10px}
+.more{display:inline-block;margin-top:14px;font:600 13px var(--mono)}
+
+/* ================= T1 mission control ================= */
+.t1{--bg:#070b12;--pan:#0c1320;--line:#1b2940;--txt:#c9d6ea;--dim:#6f84a6;--acc:#38e1ff;--sun:#ffc23d;--shade:#5b6fa8;--stn:#ff5a36;
+  background:var(--bg);color:var(--txt);padding:clamp(10px,1.2vw,18px);font-family:var(--sans)}
+.t1 .bar{display:grid;grid-template-columns:auto 1fr auto auto;gap:14px 28px;align-items:center;padding:12px 16px;border:1px solid var(--line);background:var(--pan);border-radius:3px}
+.t1 .bar .nm{font:700 20px var(--mono);letter-spacing:.04em;color:#fff}
+.t1 .bar .nm small{display:block;font:400 11px var(--mono);color:var(--dim);letter-spacing:.08em}
+.t1 .bar .tag{font-size:14px;color:var(--dim)}
+.t1 .clock{font:500 26px var(--mono);color:#fff;letter-spacing:.04em}
+.t1 .clock small{display:block;font:400 10px var(--mono);color:var(--dim);letter-spacing:.14em}
+.t1 .light{display:flex;align-items:center;gap:10px;font:700 14px var(--mono);letter-spacing:.1em;padding:8px 14px;border:1px solid var(--line);border-radius:3px}
+.t1 .light i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 12px currentColor;background:currentColor}
+.t1 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) minmax(0,1.1fr);gap:clamp(8px,1vw,14px);margin-top:clamp(8px,1vw,14px)}
+.t1 .pan{background:var(--pan);border:1px solid var(--line);border-radius:3px;padding:14px 16px;min-width:0}
+.t1 .pan h3{font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.t1 .pan h3 em{font-style:normal;color:var(--dim);letter-spacing:.04em;text-transform:none}
+.t1 .col{display:grid;gap:clamp(8px,1vw,14px);align-content:start;min-width:0}
+.t1 .facts p{margin-bottom:10px;font-size:14px}
+.t1 .facts b{color:#fff}
+.t1 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font:13px var(--mono);margin-top:6px}
+.t1 .kv dt{color:var(--dim)}
+.t1 .kv dd{color:#fff;text-align:right}
+.t1 .mapwrap{padding:0;overflow:hidden}
+.t1 .mapwrap h3{padding:14px 16px 0}
+.t1 .mapwrap svg{display:block;width:100%;height:auto}
+.t1 .maplegend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px 16px 12px;font:11px var(--mono);color:var(--dim)}
+.t1 .maplegend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.t1 .msg{border-left:3px solid var(--acc);padding:4px 0 4px 12px;margin-bottom:14px}
+.t1 .msg q{display:block;color:#fff;font-size:17px;line-height:1.3;font-weight:500;quotes:"\201C" "\201D";overflow-wrap:break-word}
+.t1 .msg.lead q{font-size:21px}
+.t1 .msg div{font:11px var(--mono);color:var(--dim);margin-top:6px;overflow-wrap:anywhere}
+.t1 .stn{display:grid;grid-template-columns:10px 1fr auto;gap:2px 10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.t1 .stn:first-of-type{border-top:0}
+.t1 .stn i{width:8px;height:8px;border-radius:50%;background:var(--stn)}
+.t1 .stn b{color:#fff;font-weight:600}
+.t1 .stn span{font:11px var(--mono);color:var(--dim);grid-column:2/-1}
+.t1 .stn .el{font:600 12px var(--mono);color:var(--dim);grid-column:auto}
+.t1 .stn .el.up{color:#4dff9a}
+.t1 .hl .word{font:700 22px var(--sans);color:#fff;display:flex;align-items:center;gap:10px}
+.t1 .hl .word i{width:10px;height:10px;border-radius:50%;background:#4dff9a;box-shadow:0 0 10px #4dff9a}
+.t1 .hl p{font-size:13px;margin:6px 0 10px}
+.t1 .hl svg{display:block;width:100%;height:auto}
+.t1 .hgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.t1 .hgrid .hl+.hl{border-left:1px solid var(--line);padding-left:24px}
+.t1 .tl{margin-top:clamp(8px,1vw,14px)}
+.t1 .tl svg{display:block;width:100%;height:auto}
+.t1 .fine{font-size:12px;color:var(--dim)}
+
+/* ================= T2 terminal ================= */
+.t2{--g:#9fef00;--dim:#5c7a3a;--txt:#d6e8c3;--hi:#ffcf4a;--cy:#5fd7ff;background:#0a0d08;color:var(--txt);font:14px/1.55 var(--mono);padding:clamp(16px,3vw,40px) clamp(16px,4vw,56px)}
+.t2 .win{max-width:1180px;margin:0 auto;border:1px solid #2a3622;border-radius:6px;overflow:hidden;background:#0d110a}
+.t2 .tb{display:flex;gap:8px;align-items:center;padding:9px 14px;background:#161d11;border-bottom:1px solid #2a3622;font-size:12px;color:var(--dim)}
+.t2 .tb i{width:11px;height:11px;border-radius:50%;background:#3a4a2c}
+.t2 .tb span{margin-left:10px}
+.t2 .body{padding:clamp(14px,2vw,26px)}
+.t2 .c{color:var(--dim)}
+.t2 .p{color:var(--g)}
+.t2 .p::before{content:"satnogs@funcube1:~$ ";color:var(--cy)}
+.t2 .blk{margin:6px 0 26px}
+.t2 .neo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 34px;align-items:start}
+.t2 .art{color:var(--g);white-space:pre;line-height:1.15;font-size:13px}
+.t2 .neo dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 14px}
+.t2 .neo dt{color:var(--g);font-weight:700}
+.t2 .neo dd{overflow-wrap:break-word}
+.t2 .neo .hdr{grid-column:1/-1;color:#fff;font-weight:700}
+.t2 .neo .rule{grid-column:1/-1;color:var(--dim)}
+.t2 .log div{white-space:pre-wrap;overflow-wrap:anywhere}
+.t2 .log .ts{color:var(--dim)}
+.t2 .log .ok{color:var(--g)}
+.t2 .log a{color:var(--cy)}
+.t2 .pkt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 30px;margin:14px 0 22px;padding-top:12px;border-top:1px dashed #2a3622}
+.t2 .pkt .hd{grid-column:1/-1;color:var(--cy)}
+.t2 .hex{white-space:pre;font-size:12.5px;line-height:1.45;color:#6b7f58}
+.t2 .hex .h0{color:#ff8f5a}
+.t2 .hex .h1{color:#8fb0ff}
+.t2 .hex .h2{color:var(--hi);background:#2a2608}
+.t2 .hex .h2t{color:var(--hi)}
+.t2 .dec .q{color:#fff;font-size:clamp(18px,1.8vw,24px);line-height:1.3;font-family:var(--sans);font-weight:500;overflow-wrap:break-word}
+.t2 .dec .q.typing::after{content:"▌";color:var(--g);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.t2 .dec .k{margin-top:12px;font-size:12px}
+.t2 .dec .k span{display:inline-block;margin-right:14px}
+.t2 .hex8{display:none}
+.t2 .bars{color:var(--g);font-size:22px;letter-spacing:.12em}
+.t2 .src ol{margin-left:24px;font-size:12px;color:#9fb08a}
+.t2 .src li{margin-bottom:4px;overflow-wrap:anywhere}
+.t2 .more{color:var(--g)}
+
+/* ================= T3 ground station / radar ================= */
+.t3{--bg:#020604;--grn:#3dffb0;--dim:#2d7a5c;--txt:#cdfbe8;--sun:#ffc23d;--stn:#ff7a3d;background:radial-gradient(ellipse at 50% 40%,#06140e 0%,var(--bg) 70%);color:var(--txt);position:relative;overflow:hidden;font-family:var(--mono)}
+.t3 .stage{position:relative;max-width:1440px;margin:0 auto;min-height:1120px;padding:24px clamp(16px,2vw,28px)}
+.t3 .globe{position:absolute;top:0;left:0;right:0;height:900px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.t3 .globe svg{width:min(900px,96vw);height:auto}
+.t3 .hud{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,340px) 1fr minmax(0,340px);grid-template-rows:auto 1fr auto;gap:18px;min-height:1070px}
+.t3 .box{border:1px solid var(--dim);background:rgba(2,10,7,.72);padding:12px 14px;position:relative;font-size:12.5px;backdrop-filter:blur(2px)}
+.t3 .box::before,.t3 .box::after{content:"";position:absolute;width:10px;height:10px;border:2px solid var(--grn)}
+.t3 .box::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.t3 .box::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.t3 .box h4{font:700 10.5px var(--mono);letter-spacing:.2em;color:var(--grn);margin-bottom:8px}
+.t3 .box p{font:14px/1.45 var(--sans);margin-bottom:8px}
+.t3 .box b{color:#fff}
+.t3 .tl{grid-column:1;grid-row:1}
+.t3 .tr{grid-column:3;grid-row:1}
+.t3 .bl{grid-column:1;grid-row:3}
+.t3 .br{grid-column:3;grid-row:3}
+.t3 .mid{grid-column:2;grid-row:3;align-self:end}
+.t3 .big{font:700 28px var(--mono);color:#fff;letter-spacing:.02em}
+.t3 .state{font:700 18px var(--mono);letter-spacing:.08em}
+.t3 .rows div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed rgba(61,255,176,.15)}
+.t3 .rows div span:last-child{color:#fff;text-align:right}
+.t3 .rows .up span:last-child{color:var(--grn)}
+.t3 .ticker{font:500 clamp(16px,1.6vw,22px)/1.35 var(--sans);color:#fff;min-height:3.6em}
+.t3 .ticker small{display:block;font:11px var(--mono);color:var(--dim);margin-top:6px}
+.t3 .fine{font:11px var(--mono);color:var(--dim)}
+.t3 .more{color:var(--grn)}
+
+/* shared sources */
+.sources{background:#0b0e13;color:#a7b2c4;padding:28px clamp(16px,4vw,56px) 56px;font-size:13px}
+.sources h2{font:600 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:10px}
+.sources ol{margin-left:22px;max-width:120ch}
+.sources li{margin-bottom:5px;overflow-wrap:anywhere}
+.sources li:target{color:#fff;background:#283246}
+
+@media (max-width:1100px){
+  .t1 .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .t1 .mapcol{grid-column:1/-1;order:-1}
+}
+@media (max-width:820px){
+  .t1 .bar{grid-template-columns:1fr auto}
+  .t1 .bar .tag{grid-column:1/-1;grid-row:2}
+  .t1 .grid{grid-template-columns:minmax(0,1fr)}
+  .t1 .hgrid{grid-template-columns:minmax(0,1fr)}
+  .t1 .hgrid .hl+.hl{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:14px}
+  .t1 .maplabel{display:none}
+  .t2{font-size:13px}
+  .t2 .neo{grid-template-columns:minmax(0,1fr)}
+  .t2 .art{font-size:11px}
+  .t2 .pkt{grid-template-columns:minmax(0,1fr)}
+  .t2 .hex16{display:none}
+  .t2 .dec{order:-1}
+  .t2 .pkt .hd{order:-2}
+  .t2 .hex8{display:block;font-size:11.5px}
+  .t3 .stage{min-height:0;padding:16px}
+  .t3 .globe{position:relative;inset:auto;height:auto;margin:0 -16px}
+  .t3 .globe svg{width:100%}
+  .t3 .hud{display:flex;flex-direction:column;min-height:0;gap:14px}
+  .t3 .hud .tl{order:-2}
+  .t3 .globe-slot{order:-1}
+  .t3 .stnname{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:40px">Loading FUNcube-1 data…</p></div>
+<script>
+(async()=>{
+const [D,C,LAND]=await Promise.all(['data/funcube1.json','data/funcube1_context.json','data/land-110m.json'].map(u=>fetch(u).then(r=>r.json())));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---- sources: same list and wording as plain.html; every fact cites one
+const HANDBOOK='https://funcube.org.uk/wp-content/uploads/2010/11/funcube-handbook-en_v13.pdf';
+const SRC=[
+ ['handbook',`AMSAT-UK, <i>The FUNcube Handbook</i> v13 (November 2013): project history, team, educational aim, CubeSat size, fitter messages. <a href="${HANDBOOK}">${HANDBOOK}</a>`],
+ ['satcat',`CelesTrak satellite catalogue record for NORAD 39444: launch date, orbit period, highest and lowest altitude. <a href="${esc(C.satcat.source)}">${esc(C.satcat.source)}</a>`],
+ ['satnogsdb',`SatNOGS DB satellite record (launch date, names). <a href="${esc(C.satnogs_db.source)}">${esc(C.satnogs_db.source)}</a>`],
+ ['obs',`SatNOGS Network observations, CC BY-SA. Each recording links to its own observation page; frame bytes are the demodulated files those pages list. <a href="https://network.satnogs.org/">https://network.satnogs.org/</a>`],
+ ['stations',`SatNOGS Network station API, one record per station: ${C.stations.map(s=>`<a href="${esc(s.source)}">${esc(s.name)}</a>`).join(', ')}.`],
+ ['spec',`AMSAT-UK FUNcube-1 downlink data specification (frame layout: 1 byte satellite id and frame type, 55 bytes real-time measurements, 200 bytes payload; which reading is the battery, the restart counter, the eclipse flag). <a href="${esc(D.satellite.spec)}">${esc(D.satellite.spec)}</a>`],
+ ['tle',`CelesTrak orbit elements (TLE) for NORAD 39444, fetched ${esc(C.fetched_at)}. <a href="${esc(C.tle.source)}">${esc(C.tle.source)}</a>`],
+ ['sgp4',`Position, orbit line and station look angles from the orbit elements with SGP4, via satellite.js 5.0.0. <a href="https://github.com/shashwatak/satellite-js">https://github.com/shashwatak/satellite-js</a>`],
+ ['sun',`Sun direction from the US Naval Observatory's approximate solar coordinates; shadow taken as a cylinder the width of the Earth. <a href="https://aa.usno.navy.mil/faq/sun_approx">https://aa.usno.navy.mil/faq/sun_approx</a>`],
+ ['land',`Coastlines: Natural Earth 1:110m land (public domain), via world-atlas 2.0.2. <a href="https://github.com/topojson/world-atlas">https://github.com/topojson/world-atlas</a>`],
+];
+const N=Object.fromEntries(SRC.map(([k],i)=>[k,i+1]));
+const cite=(...ks)=>`<sup>${ks.map(k=>`<a href="#src-${N[k]}">[${N[k]}]</a>`).join('')}</sup>`;
+const tcite=(...ks)=>`<a href="#src-${ks.map(k=>N[k])[0]}" style="text-decoration:none">${ks.map(k=>`[${N[k]}]`).join('')}</a>`;
+
+// ---- facts (identical derivations to plain.html)
+const cat=C.satcat.record;
+const launch=new Date(cat.LAUNCH_DATE+'T00:00:00Z');
+const now0=new Date();
+let years=now0.getUTCFullYear()-launch.getUTCFullYear();
+if(new Date(Date.UTC(launch.getUTCFullYear()+years,launch.getUTCMonth(),launch.getUTCDate()))>now0) years--;
+const lastAnniv=new Date(Date.UTC(launch.getUTCFullYear()+years,launch.getUTCMonth(),launch.getUTCDate()));
+const days=Math.floor((now0-lastAnniv)/864e5);
+const fmtDate=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const hm=d=>d.toISOString().slice(11,16);
+const fmtTime=d=>hm(d)+' UTC';
+const ago=d=>{const m=Math.round((now0-d)/6e4);if(m<90)return `${m} minutes ago`;const h=Math.round(m/60);if(h<48)return `${h} hours ago`;return `${Math.round(h/24)} days ago`};
+
+const F=D.frames, S=D.series;
+const last=F[F.length-1], lastT=new Date(last.time);
+const passes=[];
+F.forEach((f,i)=>{let p=passes.find(p=>p.obs===f.observation_id);if(!p){p={obs:f.observation_id,url:f.observation_url,sid:f.station_id,name:f.station_name,observer:f.observer,idx:[]};passes.push(p)}p.idx.push(i)});
+passes.forEach(p=>{p.t=new Date(F[p.idx[0]].time);p.t1=new Date(F[p.idx[p.idx.length-1]].time);const ec=p.idx.map(i=>S.in_eclipse_mode[i]);p.sky=ec.every(x=>x)?'shadow':ec.every(x=>!x)?'sun':(ec[0]?'out':'into')});
+passes.sort((a,b)=>a.t-b.t);
+const stationsHeard=[...new Set(passes.map(p=>p.sid))];
+const dayLabel=fmtDate(new Date(F[0].time));
+const passCount=sid=>passes.filter(p=>p.sid===sid).length;
+
+// battery: raw count only, no volts (no published calibration). "Steady" =
+// every reading inside a band under 3% of the mean.
+const bat=S.battery_voltage;
+const bmean=bat.reduce((a,b)=>a+b,0)/bat.length;
+const band=(Math.max(...bat)-Math.min(...bat))/bmean*100;
+const pmean=p=>p.idx.reduce((a,i)=>a+bat[i],0)/p.idx.length;
+const drift=(pmean(passes[passes.length-1])-pmean(passes[0]))/pmean(passes[0])*100;
+const STEADY_PCT=3;
+const batWord=band<STEADY_PCT?'Battery steady':(drift<0?'Battery falling':'Battery rising');
+const batLine=`Across all ${passes.length} passes the battery reading stayed inside a band ${band.toFixed(1)}% wide (we call under ${STEADY_PCT}% steady). The last pass read ${Math.abs(drift).toFixed(1)}% ${drift<0?'lower':'higher'} than the first.`;
+const reboots=[...new Set(S.reboot_count)];
+const rebootWord=reboots.length===1?'No restarts':'Restarted';
+const rebootLine=reboots.length===1?`Its restart counter read the same number, ${reboots[0]}, in every recording, so it did not restart during these ${passes.length} passes.`:`Its restart counter changed between recordings (${reboots.join(', ')}).`;
+const noVolts='FUNcube-1 sends its battery reading as a bare sensor number, and we have not found a published way to turn that number into volts, so no volts are shown here.';
+
+// messages: unique non-empty fitter texts, newest first, with the frame
+// they were first heard in (newest) so its real bytes can be shown
+const msgs=[];
+[...D.fitter_messages].reverse().forEach(m=>{if(!m.text)return;let e=msgs.find(x=>x.text===m.text);if(!e){e={text:m.text,heard:[],frame:m.frame};msgs.push(e)}e.heard.push(F[m.frame])});
+const skyText={sun:'in sunlight',shadow:"in Earth's shadow",into:'moved into shadow',out:'came out of shadow'};
+const fitterLine='FUNcube-1 keeps repeating a few short text messages, up to 200 characters, called “Fitter” messages (as in Twitter). Each one is sent several times every few minutes until it is replaced.';
+
+// ---- orbit maths: SGP4 + sun direction + cylindrical shadow
+const RE_KM=6378.137, RAD=Math.PI/180;
+function sunDir(date){
+  const D0=date/864e5+2440587.5-2451545.0;
+  const g=(357.529+0.98560028*D0)*RAD, q=280.459+0.98564736*D0;
+  const L=(q+1.915*Math.sin(g)+0.020*Math.sin(2*g))*RAD, e=(23.439-0.00000036*D0)*RAD;
+  return [Math.cos(L),Math.cos(e)*Math.sin(L),Math.sin(e)*Math.sin(L)];
+}
+const satrec=satellite.twoline2satrec(C.tle.line1,C.tle.line2);
+const tleEpoch=new Date(Date.UTC(2000+ +C.tle.line1.slice(18,20),0,1)+(+C.tle.line1.slice(20,32)-1)*864e5);
+const PERIOD_MS=cat.PERIOD*6e4;
+function state(date){
+  const pv=satellite.propagate(satrec,date);
+  if(!pv.position)return null;
+  const r=pv.position,s=sunDir(date),gmst=satellite.gstime(date);
+  const d=r.x*s[0]+r.y*s[1]+r.z*s[2];
+  const shadow=d<0&&Math.hypot(r.x-d*s[0],r.y-d*s[1],r.z-d*s[2])<RE_KM;
+  const geo=satellite.eciToGeodetic(r,gmst);
+  return {r,v:pv.velocity,s,gmst,shadow,lat:satellite.degreesLat(geo.latitude),lng:satellite.degreesLong(geo.longitude),alt:geo.height,ecf:satellite.eciToEcf(r,gmst)};
+}
+// elevation of the satellite above each station's horizon (degrees)
+function elevation(st,stn){
+  const obs={latitude:stn.lat*RAD,longitude:stn.lng*RAD,height:0};
+  return satellite.ecfToLookAngles(obs,st.ecf).elevation/RAD;
+}
+const ll=(lat,lng)=>`${Math.abs(lat).toFixed(0)}°${lat>=0?'N':'S'}, ${Math.abs(lng).toFixed(0)}°${lng>=0?'E':'W'}`;
+const speedKms=st=>Math.hypot(st.v.x,st.v.y,st.v.z);
+
+// ---- land rings from TopoJSON, in lng/lat
+function landRings(topo){
+  const [sx,sy]=topo.transform.scale,[tx,ty]=topo.transform.translate;
+  const arcs=topo.arcs.map(a=>{let x=0,y=0;return a.map(([dx,dy])=>{x+=dx;y+=dy;return [x*sx+tx,y*sy+ty]})});
+  const ring=r=>{const pts=[];r.forEach(k=>{const a=k<0?arcs[~k].slice().reverse():arcs[k];a.forEach((p,j)=>{if(j||!pts.length)pts.push(p)})});return pts};
+  const out=[];
+  topo.objects.land.geometries.forEach(g=>{
+    const polys=g.type==='Polygon'?[g.arcs]:g.type==='MultiPolygon'?g.arcs:[];
+    polys.forEach(poly=>poly.forEach(r=>out.push(ring(r))));
+  });
+  return out;
+}
+const RINGS=landRings(LAND);
+// equirectangular path (x = lng+180, y = 90-lat), unwrapped across the date line
+function flatLand(){
+  const out=[];
+  RINGS.forEach(pts=>{
+    const u=[];let off=0;pts.forEach((p,j)=>{if(j){const d=p[0]+off-u[j-1][0];if(d>180)off-=360;else if(d<-180)off+=360}u.push([p[0]+off,p[1]])});
+    const xs=u.map(p=>p[0]);
+    [0,...(Math.min(...xs)<-180?[360]:[]),...(Math.max(...xs)>180?[-360]:[])].forEach(s=>out.push('M'+u.map(p=>`${(p[0]+180+s).toFixed(2)},${(90-p[1]).toFixed(2)}`).join('L')+'Z'));
+  });
+  return out.join('');
+}
+const FLAT=flatLand();
+
+// ground track: one orbit back, one orbit ahead, split at the date line and
+// wherever the satellite crosses into or out of Earth's shadow
+const TRACK_STEP_MS=30e3;
+function groundTrack(t){
+  const segs=[];let cur=null,prev=null;
+  for(let ms=-PERIOD_MS;ms<=PERIOD_MS;ms+=TRACK_STEP_MS){
+    const st=state(new Date(+t+ms));if(!st)continue;
+    const pt=[st.lng+180,90-st.lat], key=(ms<0?'past':'next')+(st.shadow?'-shadow':'-sun');
+    if(!cur||cur.key!==key||Math.abs(pt[0]-prev[0])>180){
+      if(cur&&Math.abs(pt[0]-prev[0])<=180)cur.pts.push(pt);
+      cur={key,pts:[pt]};segs.push(cur);
+    }else cur.pts.push(pt);
+    prev=pt;
+  }
+  return segs;
+}
+
+// ================= render =================
+const lead=msgs[0];
+const sourcesHTML=`<section class="sources"><h2>Sources for all three directions</h2><ol>${SRC.map(([k,t],i)=>`<li id="src-${i+1}">${t}</li>`).join('')}</ol><p style="margin-top:12px">${esc(D.credit)}</p></section>`;
+
+// ---------- T1 ----------
+const T1=`
+<div class="dirlabel" id="t1">T1 · Mission control <span>a full-width ops screen: live ground track in the centre, panels round it</span></div>
+<section class="t1">
+  <div class="bar">
+    <div class="nm">FUNCUBE-1<small>AO-73 · NORAD ${D.satellite.norad_cat_id}</small></div>
+    <div class="tag">A 10 cm satellite built to teach students about space. It has been up ${years} years and is still talking.${cite('handbook','satcat','obs')}</div>
+    <div class="clock"><small>UTC NOW</small><span data-clock>--:--:--</span></div>
+    <div class="light" data-light><i></i><span>--</span></div>
+  </div>
+  <div class="grid">
+    <div class="col">
+      <div class="pan facts"><h3>Mission</h3>
+        <p>Built by a small team of volunteer radio amateurs from AMSAT-UK and AMSAT-NL, to <b>“enthuse, excite and educate students about radio, space, physics and electronics.”</b>${cite('handbook')}</p>
+        <p>Launched <b>${fmtDate(launch)}</b>${cite('satcat','satnogsdb')}, ${years} years and ${days} days ago. Circles the Earth every <b>${Math.round(cat.PERIOD)} minutes</b>, between ${cat.PERIGEE} and ${cat.APOGEE} km up.${cite('satcat')}</p>
+        <p>Last heard <b>${fmtTime(lastT)} on ${fmtDate(lastT)}</b> (${ago(lastT)}) by <b>${esc(last.station_name)}</b>, run by ${esc(last.observer)}.${cite('obs')} <a href="${esc(last.observation_url)}">recording</a></p>
+      </div>
+      <div class="pan"><h3>Right now <em>computed</em></h3>
+        <dl class="kv" data-now></dl>
+        <p class="fine" style="margin-top:10px">Worked out in your browser every second from orbit data dated ${fmtDate(tleEpoch)}, ${fmtTime(tleEpoch)}.${cite('tle','sgp4','sun')}</p>
+      </div>
+    </div>
+    <div class="col mapcol">
+      <div class="pan mapwrap"><h3>Ground track <em>where it is over the Earth, one orbit back and one ahead</em></h3>
+        <svg viewBox="0 6 360 150" role="img" aria-label="World map with FUNcube-1's path and the ground stations" data-t1map>
+          <defs><pattern id="g1" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#14213a" stroke-width=".3"/></pattern></defs>
+          <rect x="0" y="0" width="360" height="180" fill="url(#g1)"/>
+          <path d="${FLAT}" fill="#13203a" stroke="#2a4470" stroke-width=".3"/>
+          <g data-track></g>
+          ${C.stations.map(s=>{const x=s.lng+180,y=90-s.lat,right=x<300;return `<g><circle cx="${x}" cy="${y}" r="${1.4+passCount(s.id)*.4}" fill="var(--stn)"/><text class="maplabel" x="${right?x+3.6:x-3.6}" y="${y+1.2}" font-size="3.3" font-family="JetBrains Mono,monospace" fill="#ffb19c" text-anchor="${right?'start':'end'}">${esc(s.name)}</text></g>`}).join('')}
+          <g data-sat></g>
+        </svg>
+        <div class="maplegend"><span><i style="background:var(--sun)"></i>ahead, in sunlight</span><span><i style="background:var(--shade)"></i>ahead, in shadow</span><span><i style="background:#3d4a63"></i>last orbit</span><span><i style="background:var(--stn);height:8px;width:8px;border-radius:50%"></i>station that heard it</span><span>land: Natural Earth${cite('land')} · path${cite('tle','sgp4','sun')} · stations${cite('stations')}</span></div>
+      </div>
+      <div class="pan tl"><h3>Passes heard on ${dayLabel} <em>${stationsHeard.length} stations, ${passes.length} recordings${cite('obs')}</em></h3>${timelineSVG()}
+        <p class="fine">Each block is one recording, placed at its UTC time and coloured by the satellite's own eclipse flag.${cite('spec')}</p></div>
+      <div class="pan health2"><h3>Health <em>words only, no units</em></h3><div class="hgrid">
+        <div class="hl"><div class="word"><i></i>${batWord}</div><p>${batLine}${cite('obs','spec')}</p>${batSVG('#c9d6ea','#2a3a55')}<p class="fine">${noVolts}${cite('spec')}</p></div>
+        <div class="hl"><div class="word"><i></i>${rebootWord}</div><p>${rebootLine}${cite('obs','spec')}</p></div></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="pan"><h3>Broadcasting <em>fitter messages</em></h3>
+        <p class="fine" style="margin-bottom:12px">${fitterLine}${cite('handbook')}</p>
+        ${msgs.map((m,i)=>`<div class="msg ${i?'':'lead'}"><q>${esc(m.text)}</q><div>heard ${m.heard.map(f=>`${fmtTime(new Date(f.time))} by ${esc(f.station_name)} · <a href="${esc(f.observation_url)}">rec ${f.observation_id}</a>`).join('; ')}${cite('obs')}</div></div>`).join('')}
+      </div>
+      <div class="pan"><h3>Ground stations <em>height above their sky, now</em></h3>
+        <div data-stns></div>
+        <p class="fine" style="margin-top:8px">Negative = below that station's horizon.${cite('stations','sgp4')}</p>
+      </div>
+    </div>
+  </div>
+  <p style="padding:12px 4px 4px"><a class="more" href="directions.html#b">Full instrument data</a></p>
+</section>`;
+
+function timelineSVG(){
+  const W=1000,H=96,P=8,d0=Date.parse(F[0].time.slice(0,10)+'T00:00:00Z');
+  const X=t=>P+(t-d0)/864e5*(W-2*P);
+  const col={sun:'var(--sun)',shadow:'var(--shade)',into:'url(#tlinto)',out:'url(#tlout)'};
+  return `<svg viewBox="0 0 ${W} ${H}" aria-label="timeline of passes"><defs>
+    <linearGradient id="tlinto"><stop offset=".5" stop-color="#ffc23d"/><stop offset=".5" stop-color="#5b6fa8"/></linearGradient>
+    <linearGradient id="tlout"><stop offset=".5" stop-color="#5b6fa8"/><stop offset=".5" stop-color="#ffc23d"/></linearGradient></defs>
+    <line x1="${P}" x2="${W-P}" y1="56" y2="56" stroke="#1b2940"/>
+    ${[0,3,6,9,12,15,18,21,24].map(h=>`<line x1="${X(d0+h*36e5)}" x2="${X(d0+h*36e5)}" y1="50" y2="62" stroke="#1b2940"/><text x="${X(d0+h*36e5)}" y="86" font-size="13" font-family="JetBrains Mono,monospace" fill="#6f84a6" text-anchor="${h===0?'start':h===24?'end':'middle'}">${String(h%24).padStart(2,'0')}:00</text>`).join('')}
+    ${passes.map((p,k)=>`<a href="${esc(p.url)}"><line x1="${X(+p.t)}" x2="${X(+p.t)}" y1="${k%2?32:16}" y2="44" stroke="#2a3a55"/><rect x="${X(+p.t)-5}" y="44" width="${Math.max(10,X(+p.t1)-X(+p.t)+10)}" height="24" rx="2" fill="${col[p.sky]}"/><text x="${X(+p.t)}" y="${k%2?28:12}" font-size="13" font-family="JetBrains Mono,monospace" fill="#c9d6ea" text-anchor="middle">${esc(p.name.split(' ')[0])}</text></a>`).join('')}
+  </svg>`;
+}
+function batSVG(ink,line){
+  const W=600,H=90,P=12,pts=passes.map(p=>[+p.t,pmean(p)]);
+  const lo=Math.min(...bat),hi=Math.max(...bat),t0=pts[0][0],t1=pts[pts.length-1][0];
+  const X=t=>P+(t-t0)/(t1-t0)*(W-2*P);
+  // full band fills only the middle half so a 2% wobble does not look like a cliff
+  const Y=v=>H/2+((lo+hi)/2-v)/(hi-lo||1)*(H/2-P)*0.5-10;
+  return `<svg viewBox="0 0 ${W} ${H}" aria-label="battery reading, one dot per pass, no units"><line x1="${P}" x2="${W-P}" y1="${H-26}" y2="${H-26}" stroke="${line}"/>
+    <polyline points="${pts.map(([t,v])=>`${X(t).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${line}" stroke-width="2"/>
+    ${pts.map(([t,v])=>`<circle cx="${X(t).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="6" fill="${ink}"/>`).join('')}
+    ${[0,pts.length-1].map(i=>`<text x="${X(pts[i][0])}" y="${H-4}" font-size="18" font-family="JetBrains Mono,monospace" fill="${ink}" opacity=".6" text-anchor="${i?'end':'start'}">${hm(new Date(pts[i][0]))}</text>`).join('')}</svg>`;
+}
+
+// ---------- T2 ----------
+const ART=String.raw`      .-----------.
+     /           /|
+    /  FUNcube  / |
+   +-----------+  |
+   | [] [] [] [] | |
+   | ::::  ::::  | +
+   | [] [] [] [] |/
+   +-----------+
+     |  |  |  |`;
+function frameBytes(i){const h=F[i].frame_hex;const b=[];for(let k=0;k<h.length;k+=2)b.push(parseInt(h.slice(k,k+2),16));return b}
+// region of each byte per the downlink spec layout, and where the message
+// text itself sits (found by matching its ASCII in the real bytes)
+function regions(bytes,text){
+  const enc=[...text].map(c=>c.charCodeAt(0));
+  let at=-1;for(let k=56;k<=bytes.length-enc.length&&at<0;k++){if(enc.every((c,j)=>bytes[k+j]===c))at=k}
+  return k=>k===0?'h0':k<56?'h1':(at>=0&&k>=at&&k<at+enc.length)?'h2':'';
+}
+function hexdump(bytes,cls,per){
+  const rows=[];let prev=null,star=false;
+  for(let o=0;o<bytes.length;o+=per){
+    const sl=bytes.slice(o,o+per),key=sl.join(',');
+    // like hexdump -C: a row identical to the one above prints once as "*"
+    if(key===prev&&cls(o)===cls(o-per)){if(!star)rows.push('*');star=true;continue}
+    prev=key;star=false;
+    const hx=sl.map((b,j)=>{const c=cls(o+j);return `<span class="${c}">${b.toString(16).padStart(2,'0')}</span>`}).join(' ');
+    const as=sl.map((b,j)=>{const c=cls(o+j);const ch=b>=32&&b<127?esc(String.fromCharCode(b)):'.';return c==='h2'?`<span class="h2t">${ch}</span>`:ch}).join('');
+    rows.push(`${o.toString(16).padStart(4,'0')}  ${hx}  ${as}`);
+  }
+  rows.push(bytes.length.toString(16).padStart(4,'0'));
+  return rows.join('\n');
+}
+const passLog=passes.map(p=>{const f=F[p.idx[0]];return `<div><span class="ts">[${f.time.replace('T',' ')}]</span> <span class="ok">RX</span> ${esc(p.name).padEnd(22)} op=${esc(p.observer).padEnd(10)} frames=${String(p.idx.length).padStart(2)}  ${skyText[p.sky].padEnd(18)} <a href="${esc(p.url)}">obs/${p.obs}</a></div>`}).join('');
+const sparkChars='▁▂▃▄▅▆▇█';
+const spark=(()=>{const v=passes.map(pmean),lo=Math.min(...bat),hi=Math.max(...bat);
+  // same scaling rule as the charts: the full band of readings maps onto the middle of the range
+  return v.map(x=>sparkChars[Math.round(2+(x-lo)/(hi-lo||1)*3)]).join('')})();
+const T2=`
+<div class="dirlabel" id="t2">T2 · Terminal <span>a console readout: neofetch header, pass log, received packets with their real bytes</span></div>
+<section class="t2"><div class="win"><div class="tb"><i></i><i></i><i></i><span>funcube1 — satnogs data — ${dayLabel}</span></div><div class="body">
+  <div class="c"># What this satellite is, in one screen.</div>
+  <div class="p">neofetch</div>
+  <div class="blk neo"><div class="art">${esc(ART)}</div><dl>
+    <div class="hdr">FUNcube-1 (AO-73)</div><div class="rule">-----------------</div>
+    <dt>What</dt><dd>A 10 cm satellite built to teach students about space ${tcite('handbook')}</dd>
+    <dt>Built by</dt><dd>volunteer radio amateurs, AMSAT-UK and AMSAT-NL ${tcite('handbook')}</dd>
+    <dt>Purpose</dt><dd>“enthuse, excite and educate students about radio, space, physics and electronics” ${tcite('handbook')}</dd>
+    <dt>Launched</dt><dd>${fmtDate(launch)} (${years} years, ${days} days ago) ${tcite('satcat')}${tcite('satnogsdb')}</dd>
+    <dt>Orbit</dt><dd>once every ${Math.round(cat.PERIOD)} min, ${cat.PERIGEE}–${cat.APOGEE} km up ${tcite('satcat')}</dd>
+    <dt>Last heard</dt><dd>${fmtTime(lastT)} ${fmtDate(lastT)} (${ago(lastT)}) by ${esc(last.station_name)} / ${esc(last.observer)} ${tcite('obs')}</dd>
+    <dt>Right now</dt><dd data-t2now>…</dd>
+  </dl></div>
+
+  <div class="c"># Every time a volunteer ground station recorded it on ${dayLabel}. ${stationsHeard.length} stations, ${passes.length} recordings. ${tcite('obs')}</div>
+  <div class="c"># "sunlight/shadow" is the satellite's own eclipse flag in the recording. ${tcite('spec')}</div>
+  <div class="p">tail passes.log</div>
+  <div class="blk log">${passLog}</div>
+
+  <div class="c"># ${fitterLine} ${tcite('handbook')}</div>
+  <div class="c"># Below: the real 256 bytes of the frame each one arrived in. <span style="color:#ff8f5a">orange</span> = satellite id + frame type, <span style="color:#8fb0ff">blue</span> = its regular measurements, <span style="color:#ffcf4a">yellow</span> = the message text. <span style="color:#fff">*</span> = same as the row above, as hexdump prints it. ${tcite('spec')}${tcite('obs')}</div>
+  <div class="p">rx --messages</div>
+  <div class="blk">${msgs.map((m,i)=>{const f=F[m.frame],b=frameBytes(m.frame),cls=regions(b,m.text);return `<div class="pkt">
+    <div class="hd">&gt;&gt; packet ${i+1}/${msgs.length} · ${b.length} bytes · heard ${f.time.replace('T',' ')} by ${esc(f.station_name)} · <a href="${esc(f.observation_url)}">obs/${f.observation_id}</a></div>
+    <div class="hex hex16">${hexdump(b,cls,16)}</div><div class="hex hex8">${hexdump(b,cls,8)}</div>
+    <div class="dec"><div class="c">decoded text:</div><div class="q" data-type="${esc(m.text)}">“${esc(m.text)}”</div></div>
+  </div>`}).join('')}</div>
+
+  <div class="c"># How it is doing. Only what the readings can honestly say. ${noVolts} ${tcite('spec')}</div>
+  <div class="p">health</div>
+  <div class="blk"><div><span style="color:#fff;font-weight:700">${batWord}</span>  <span class="bars">${spark}</span>  <span class="c">one bar per pass, shape only</span></div>
+    <div>${batLine} ${tcite('obs')}${tcite('spec')}</div>
+    <div style="margin-top:8px"><span style="color:#fff;font-weight:700">${rebootWord}</span></div><div>${rebootLine} ${tcite('obs')}${tcite('spec')}</div></div>
+  <div class="p"><a class="more" href="directions.html#b">Full instrument data</a></div>
+</div></div></section>`;
+
+// ---------- T3 ----------
+const T3=`
+<div class="dirlabel" id="t3">T3 · Ground station radar <span>the Earth seen side-on to the orbit: real orbit ring, satellite moving on it, stations as dishes</span></div>
+<section class="t3"><div class="stage">
+  <div class="globe"><svg viewBox="-500 -500 1000 1000" data-globe aria-label="Earth seen from beside FUNcube-1's orbit"></svg></div>
+  <div class="hud">
+    <div class="box tl"><h4>TARGET</h4>
+      <div class="big">FUNCUBE-1</div>
+      <p>A 10 cm satellite built to teach students about space by volunteer radio amateurs from AMSAT-UK and AMSAT-NL.${cite('handbook')}</p>
+      <p>Up since <b>${fmtDate(launch)}</b>: ${years} years and ${days} days.${cite('satcat','satnogsdb')}</p>
+    </div>
+    <div class="box tr"><h4>STATUS · <span data-clock3>--:--:--</span> UTC</h4>
+      <div class="state" data-state3>--</div>
+      <div class="rows" data-rows3 style="margin-top:8px"></div>
+      <p class="fine" style="margin-top:8px">Orbit ring: <span style="color:var(--sun)">yellow = in sunlight</span>, <span style="color:#8ea6ff">blue = in Earth's shadow</span>. Computed in your browser every second from orbit data dated ${fmtDate(tleEpoch)}. Not a live signal.${cite('tle','sgp4','sun')}</p>
+    </div>
+    <div class="globe-slot"></div>
+    <div class="box bl"><h4>DISHES · ${dayLabel.toUpperCase()}</h4>
+      <p>${stationsHeard.length} volunteer stations recorded it ${passes.length} times.${cite('obs')} Last: <b>${fmtTime(lastT)}</b> by <b>${esc(last.station_name)}</b> (${esc(last.observer)}), ${ago(lastT)}.${cite('obs')}</p>
+      <div class="rows" data-dish3></div>
+      <p class="fine" style="margin-top:6px">Angle = how high FUNcube-1 is in that station's sky now.${cite('stations','sgp4')}</p>
+    </div>
+    <div class="box mid"><h4>INCOMING MESSAGE <span data-msgn></span></h4><div class="ticker" data-ticker></div>
+      <p class="fine" style="margin-top:4px">${fitterLine}${cite('handbook')}</p></div>
+    <div class="box br"><h4>HEALTH · WORDS ONLY</h4>
+      <p><b>${batWord}.</b> ${batLine}${cite('obs','spec')}</p>
+      <p><b>${rebootWord}.</b> ${rebootLine}${cite('obs','spec')}</p>
+      <p class="fine">${noVolts}${cite('spec')}</p>
+      <a class="more" href="directions.html#b">Full instrument data</a>
+    </div>
+  </div>
+</div></section>`;
+
+document.getElementById('app').innerHTML=T1+T2+T3+sourcesHTML;
+// on phones the globe sits in the HUD flow instead of behind it
+const globe=document.querySelector('.t3 .globe'),slot=document.querySelector('.t3 .globe-slot');
+const mq=matchMedia('(max-width:820px)');
+const placeGlobe=()=>{if(mq.matches)slot.appendChild(globe);else document.querySelector('.t3 .stage').prepend(globe);
+  document.querySelector('[data-globe]').setAttribute('viewBox',mq.matches?'-345 -345 690 690':'-500 -500 1000 1000')};
+placeGlobe();mq.addEventListener('change',placeGlobe);
+
+// ---------- live: T1 ----------
+const trackG=document.querySelector('[data-track]'),satG=document.querySelector('[data-sat]');
+const TRACK_COL={'next-sun':['var(--sun)',1],'next-shadow':['var(--shade)',1],'past-sun':['#3d4a63',1],'past-shadow':['#3d4a63',1]};
+function drawTrack(t){
+  trackG.innerHTML=groundTrack(t).map(s=>{const [c]=TRACK_COL[s.key];return `<polyline points="${s.pts.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${s.key.startsWith('next')?1:.7}" stroke-linecap="round"/>`}).join('');
+}
+function t1(t,st){
+  document.querySelector('[data-clock]').textContent=t.toISOString().slice(11,19);
+  const L=document.querySelector('[data-light]');
+  L.style.color=st.shadow?'var(--shade)':'var(--sun)';L.querySelector('span').textContent=st.shadow?"IN EARTH'S SHADOW":'IN SUNLIGHT';
+  const x=st.lng+180,y=90-st.lat;
+  satG.innerHTML=`<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="var(--acc)" stroke-width=".6" opacity=".6"/><circle cx="${x}" cy="${y}" r="2" fill="var(--acc)"/><text class="maplabel" x="${x}" y="${y-7}" font-size="3.6" font-weight="700" font-family="JetBrains Mono,monospace" fill="var(--acc)" text-anchor="middle">FUNcube-1</text>`;
+  document.querySelector('[data-now]').innerHTML=`<dt>sun</dt><dd>${st.shadow?"in Earth's shadow":'in sunlight'}</dd><dt>over</dt><dd>${ll(st.lat,st.lng)}</dd><dt>height</dt><dd>${Math.round(st.alt)} km</dd><dt>speed</dt><dd>${speedKms(st).toFixed(1)} km/s</dd>`;
+  document.querySelector('[data-stns]').innerHTML=C.stations.slice().sort((a,b)=>passCount(b.id)-passCount(a.id)).map(s=>{const e=elevation(st,s);return `<div class="stn"><i></i><b>${esc(s.name)}</b><span class="el ${e>0?'up':''}">${e>0?'▲ ':''}${e.toFixed(0)}°</span><span>${passCount(s.id)} pass${passCount(s.id)>1?'es':''} · ${ll(s.lat,s.lng)}</span></div>`}).join('');
+}
+
+// ---------- live: T2 ----------
+function t2(t,st){
+  document.querySelector('[data-t2now]').innerHTML=`${st.shadow?"in Earth's shadow":'in sunlight'}, over ${ll(st.lat,st.lng)}, ${Math.round(st.alt)} km up — computed, not a live signal ${tcite('tle')}${tcite('sgp4')}${tcite('sun')}`;
+}
+// messages type out once when scrolled into view (text is in the HTML already)
+const typed=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;typed.unobserve(e.target);const el=e.target,full=el.textContent;let n=0;el.classList.add('typing');el.textContent='';const step=()=>{el.textContent=full.slice(0,++n);if(n<full.length)setTimeout(step,28);else el.classList.remove('typing')};step()}),{threshold:.6});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.t2 [data-type]').forEach(el=>typed.observe(el));
+
+// ---------- live: T3 globe ----------
+// camera looks along the orbit's normal (fixed at page load), so the orbit
+// reads as a ring around the Earth; the Earth turns under it in real time
+const G=document.querySelector('[data-globe]'), R=300;
+const st0=state(now0);
+const norm=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const W3=norm(cross([st0.r.x,st0.r.y,st0.r.z],[st0.v.x,st0.v.y,st0.v.z]));
+const U3=norm(cross([0,0,1],W3)), V3=cross(W3,U3); // V3 roughly toward north
+const proj=p=>[dot(p,U3)*R,-dot(p,V3)*R,dot(p,W3)];
+const ecfUnit=(lat,lng,gmst)=>{const la=lat*RAD,lo=lng*RAD+gmst;return [Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)]};
+// one full orbit, coloured by sunlight/shadow, fixed per orbit
+function orbitRing(t){
+  const segs=[];let cur=null;
+  for(let ms=0;ms<=PERIOD_MS+TRACK_STEP_MS;ms+=TRACK_STEP_MS){
+    const st=state(new Date(+t+ms));if(!st)continue;
+    const p=proj([st.r.x/RE_KM,st.r.y/RE_KM,st.r.z/RE_KM]);
+    const key=(st.shadow?'shadow':'sun')+(p[2]<0&&Math.hypot(p[0],p[1])<R?'-hid':'');
+    if(!cur||cur.key!==key){if(cur)cur.pts.push(p);cur={key,pts:[p]};segs.push(cur)}else cur.pts.push(p);
+  }
+  return segs.map(s=>`<polyline points="${s.pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="none" stroke="${s.key.startsWith('sun')?'var(--sun)':'#5b7cff'}" stroke-width="${s.key.endsWith('hid')?1:2.5}" ${s.key.endsWith('hid')?'stroke-dasharray="4 6" opacity=".5"':''}/>`).join('');
+}
+function coast(gmst){
+  // front-facing coastline only; a segment is drawn when both ends face us
+  let d='';
+  RINGS.forEach(r=>{let pen=false;r.forEach(([lng,lat])=>{const p=proj(ecfUnit(lat,lng,gmst));if(p[2]>0){d+=(pen?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1);pen=true}else pen=false})});
+  return d;
+}
+function night(s){
+  // dark half of the disc: limb semicircle on the side away from the sun plus
+  // the terminator, a great circle that projects to an ellipse
+  const su=dot(s,U3),sv=-dot(s,V3),sw=dot(s,W3),a=Math.atan2(sv,su),b=Math.abs(sw)*R;
+  const ca=Math.cos(a),sa=Math.sin(a);
+  const pt=(x,y)=>`${(x*ca-y*sa).toFixed(1)},${(x*sa+y*ca).toFixed(1)}`;
+  // in the rotated frame the sun is along +x; night side is x<0
+  return `M${pt(0,-R)} A${R} ${R} 0 0 0 ${pt(0,R)} A${b.toFixed(1)} ${R} 0 0 ${sw>0?0:1} ${pt(0,-R)}Z`;
+}
+let ringT=0,ringSVG='';
+function t3(t,st){
+  if(!ringT||t-ringT>PERIOD_MS/4){ringT=+t;ringSVG=orbitRing(new Date(+t-PERIOD_MS/2))}
+  const sp=proj([st.r.x/RE_KM,st.r.y/RE_KM,st.r.z/RE_KM]);
+  const hidden=sp[2]<0&&Math.hypot(sp[0],sp[1])<R;
+  const dishes=C.stations.map(s=>{const p=proj(ecfUnit(s.lat,s.lng,st.gmst));if(p[2]<=0)return '';const e=elevation(st,s);
+    const ang=Math.atan2(p[1],p[0])*180/Math.PI+90;
+    return `<g transform="translate(${p[0].toFixed(1)},${p[1].toFixed(1)}) rotate(${ang.toFixed(1)})"><path d="M-9,-2 Q0,10 9,-2" fill="none" stroke="var(--stn)" stroke-width="2.5"/><line x1="0" y1="3" x2="0" y2="-8" stroke="var(--stn)" stroke-width="1.5"/><circle cx="0" cy="-9" r="2" fill="var(--stn)"/></g>
+      ${e>0&&!hidden?`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${sp[0].toFixed(1)}" y2="${sp[1].toFixed(1)}" stroke="var(--grn)" stroke-dasharray="3 4"/>`:''}
+      <text class="stnname" x="${(p[0]*1.04).toFixed(1)}" y="${(p[1]*1.04+4).toFixed(1)}" font-size="13" fill="#ffb08a" font-family="JetBrains Mono,monospace" text-anchor="${p[0]<0?'end':'start'}">${esc(s.name)}</text>`}).join('');
+  G.innerHTML=`<defs><radialGradient id="e3" cx="40%" cy="40%"><stop offset="0" stop-color="#0d3a2a"/><stop offset="1" stop-color="#03140d"/></radialGradient></defs>
+    ${[1.2,1.45,1.6].map(k=>`<circle r="${R*k}" fill="none" stroke="#0f3a2a" stroke-width="1"/>`).join('')}
+    ${[0,30,60,90,120,150].map(a=>`<line x1="${-R*1.6*Math.cos(a*RAD)}" y1="${-R*1.6*Math.sin(a*RAD)}" x2="${R*1.6*Math.cos(a*RAD)}" y2="${R*1.6*Math.sin(a*RAD)}" stroke="#0b2c20" stroke-width="1"/>`).join('')}
+    <circle r="${R}" fill="url(#e3)" stroke="var(--grn)" stroke-width="1.5"/>
+    <path d="${coast(st.gmst)}" fill="none" stroke="#3dffb0" stroke-width="1.1" opacity=".75"/>
+    <path d="${night(st.s)}" fill="#000" opacity=".55"/>
+    ${ringSVG}${dishes}
+    <g opacity="${hidden?.35:1}"><circle cx="${sp[0].toFixed(1)}" cy="${sp[1].toFixed(1)}" r="14" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="${(sp[0]-5).toFixed(1)}" y="${(sp[1]-5).toFixed(1)}" width="10" height="10" fill="#fff"/>
+    <text x="${(sp[0]+20).toFixed(1)}" y="${(sp[1]-14).toFixed(1)}" font-size="${mq.matches?22:16}" font-weight="700" fill="#fff" font-family="JetBrains Mono,monospace">FUNcube-1${hidden?' (behind Earth)':''}</text></g>
+`;
+  document.querySelector('[data-clock3]').textContent=t.toISOString().slice(11,19);
+  const S3=document.querySelector('[data-state3]');S3.textContent=st.shadow?"■ IN EARTH'S SHADOW":'☀ IN SUNLIGHT';S3.style.color=st.shadow?'#8ea6ff':'var(--sun)';
+  document.querySelector('[data-rows3]').innerHTML=`<div><span>over</span><span>${ll(st.lat,st.lng)}</span></div><div><span>height</span><span>${Math.round(st.alt)} km</span></div><div><span>speed</span><span>${speedKms(st).toFixed(1)} km/s</span></div><div><span>one lap</span><span>${Math.round(cat.PERIOD)} min${cite('satcat')}</span></div>`;
+  document.querySelector('[data-dish3]').innerHTML=C.stations.map(s=>{const e=elevation(st,s);return `<div class="${e>0?'up':''}"><span>${esc(s.name)} · ${passCount(s.id)}×</span><span>${e>0?'IN VIEW ':''}${e.toFixed(0)}°</span></div>`}).join('');
+}
+// message ticker: cycles the real messages, one at a time
+let mi=0;
+function ticker(){const m=msgs[mi%msgs.length],f=m.heard[0];
+  document.querySelector('[data-msgn]').textContent=`${mi%msgs.length+1}/${msgs.length}`;
+  document.querySelector('[data-ticker]').innerHTML=`“${esc(m.text)}”<small>heard ${fmtTime(new Date(f.time))} by ${esc(f.station_name)} · <a href="${esc(f.observation_url)}">rec ${f.observation_id}</a>${cite('obs')}</small>`;mi++}
+ticker();setInterval(ticker,6000);
+
+function tick(){
+  const t=new Date(),st=state(t);if(!st)return;
+  t1(t,st);t2(t,st);t3(t,st);
+}
+drawTrack(new Date());setInterval(()=>drawTrack(new Date()),60e3);
+tick();setInterval(tick,1000);
+})().catch(e=>{document.getElementById('app').innerHTML=`<p style="padding:40px">Could not load the data: ${String(e).replace(/</g,'&lt;')}</p>`});
+</script>
+</body>
+</html>
